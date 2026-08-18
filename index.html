@@ -1,0 +1,3134 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Ybera Paris</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #0a0a0a;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .view-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .view-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shampoo-card {
+            border-radius: 1.75rem;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .shampoo-card:active {
+            transform: scale(0.98);
+        }
+
+        .view-mode-btn {
+            transition: all 0.2s ease;
+        }
+
+        .view-mode-btn.active {
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+
+        .drag-item {
+            cursor: grab;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .drag-item:active {
+            cursor: grabbing;
+        }
+
+        .drag-item.dragging {
+            opacity: 0.35;
+            transform: scale(0.97);
+        }
+
+        .drag-over {
+            border-color: #000000 !important;
+            box-shadow: 0 0 0 2px #000000;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin-custom {
+            animation: spinSlow 1s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-full flex flex-col justify-between selection:bg-black selection:text-white bg-white text-neutral-900">
+
+    <!-- ================= CABECALHO PRINCIPAL ================= -->
+    <header id="main-header" class="w-full pt-6 pb-4 border-b border-black/10 sticky top-0 bg-white/95 backdrop-blur-md z-40">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <a href="#/" class="inline-block focus:outline-none">
+                <h1 id="global-header-title" class="font-serif text-2xl sm:text-3xl tracking-[0.25em] font-medium uppercase text-black">
+                    Catálogo Ybera
+                </h1>
+            </a>
+            <p id="global-header-subtitle" class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-neutral-400 mt-1 font-light">
+                Paris • Luxury Hair Care
+            </p>
+        </div>
+    </header>
+
+    <!-- ================= CONTEUDO PRINCIPAL ================= -->
+    <main class="max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex-grow">
+
+        <!-- ================= VIEW 1: CATALOGO PUBLICO (EXCLUSIVO GRADE) ================= -->
+        <section id="view-catalog" class="view-section active space-y-12">
+            <!-- Grade Principal de Produtos -->
+            <div>
+                <div id="catalog-grid" class="grid grid-cols-2 gap-3.5 sm:gap-6 max-w-2xl mx-auto">
+                    <!-- Os cards da grade publica serao renderizados dinamicamente aqui -->
+                </div>
+                <div id="catalog-empty" class="hidden text-center py-16 text-neutral-400">
+                    <p class="text-xs uppercase tracking-[0.2em]">Nenhum produto cadastrado no momento</p>
+                </div>
+            </div>
+
+            <!-- Secao Colecoes no Catalogo (Abaixo de Produtos no Catalogo) -->
+            <div id="catalog-collections-section" class="pt-8 border-t border-black/10 max-w-2xl mx-auto space-y-6">
+                <div class="text-center">
+                    <h2 class="font-serif text-lg sm:text-xl tracking-[0.2em] font-medium uppercase text-black">
+                        Coleções em Destaque
+                    </h2>
+                    <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-neutral-400 mt-1">
+                        Linhas exclusivas e tratamentos completos
+                    </p>
+                </div>
+
+                <div id="catalog-collections-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                    <!-- Cards de Colecoes renderizados dinamicamente -->
+                </div>
+                <div id="catalog-collections-empty" class="hidden text-center py-8 text-neutral-400">
+                    <p class="text-xs uppercase tracking-[0.2em]">Nenhuma coleção ativa no momento</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 4: DETALHES DA COLECAO (/colecao) ================= -->
+        <section id="view-collection-detail" class="view-section space-y-6">
+            <!-- Barra Superior de Retorno -->
+            <div class="flex items-center justify-between pb-4 border-b border-black/10 max-w-2xl mx-auto">
+                <a href="#/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/15 text-neutral-700 hover:bg-black hover:text-white text-[9px] uppercase tracking-[0.18em] transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    <span>Voltar ao Catálogo Geral</span>
+                </a>
+                <span id="collection-detail-count" class="text-[9px] uppercase tracking-[0.18em] text-neutral-400">
+                    0 itens
+                </span>
+            </div>
+
+            <!-- Titulo da Colecao -->
+            <div class="text-center py-2">
+                <h2 id="collection-detail-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] font-medium uppercase text-black">
+                    Nome da Coleção
+                </h2>
+                <p id="collection-detail-subtitle" class="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-neutral-400 mt-1 font-light">
+                    Subtítulo da Coleção
+                </p>
+            </div>
+
+            <!-- Grade dos Produtos da Colecao -->
+            <div id="collection-detail-grid" class="grid grid-cols-2 gap-3.5 sm:gap-6 max-w-2xl mx-auto">
+                <!-- Produtos da colecao renderizados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- ================= VIEW 2: LOGIN ADMINISTRATIVO ================= -->
+        <section id="view-login" class="view-section">
+            <div class="max-w-sm mx-auto py-8">
+                <div class="border border-black/15 rounded-3xl p-6 sm:p-8 bg-white shadow-lg">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full border border-black/10 flex items-center justify-center bg-neutral-50">
+                            <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>
+                        <h2 class="font-serif text-base sm:text-lg tracking-[0.2em] font-medium uppercase text-black">
+                            Acesso Administrativo
+                        </h2>
+                        <p class="text-[9px] uppercase tracking-[0.25em] text-neutral-400 mt-1">
+                            Gerenciador do Catálogo
+                        </p>
+                    </div>
+
+                    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.18em] font-medium text-neutral-600 mb-1.5">
+                                Usuário
+                            </label>
+                            <input type="text" id="login-username" required autocomplete="username"
+                                class="w-full px-3.5 py-3 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                                placeholder="Digite seu usuário">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.18em] font-medium text-neutral-600 mb-1.5">
+                                Senha
+                            </label>
+                            <input type="password" id="login-password" required autocomplete="current-password"
+                                class="w-full px-3.5 py-3 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                                placeholder="Digite sua senha">
+                        </div>
+
+                        <div id="login-error" class="hidden text-[10px] text-red-600 tracking-wider py-1 text-center font-medium">
+                            Credenciais inválidas. Tente novamente.
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3.5 bg-black text-white text-[10px] tracking-[0.25em] uppercase rounded-full hover:bg-neutral-800 active:scale-98 transition-all shadow-md font-medium mt-2">
+                            Entrar no Painel
+                        </button>
+                    </form>
+
+                    <div class="mt-6 pt-4 border-t border-black/5 text-center">
+                        <a href="#/" class="text-[9px] uppercase tracking-[0.2em] text-neutral-400 hover:text-black transition-colors">
+                            Voltar ao Catálogo Público
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 3: GERENCIADOR DO CATALOGO (/catalago) ================= -->
+        <section id="view-catalago" class="view-section">
+            <div class="max-w-3xl mx-auto space-y-8">
+
+                <!-- Barra Superior do Painel Admin -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pb-5 border-b border-black/10">
+                    <div>
+                        <h2 class="font-serif text-lg sm:text-xl tracking-[0.18em] font-medium uppercase text-black text-center sm:text-left">
+                            Painel de Controle
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="handleLogout()"
+                            class="px-4 py-2 bg-neutral-100 hover:bg-black hover:text-white text-neutral-800 rounded-full text-[10px] tracking-[0.15em] uppercase transition-all">
+                            Sair do Painel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SECAO 1: PRODUTOS NO CATALOGO -->
+                <div class="border border-black/15 rounded-3xl p-4 sm:p-7 bg-white shadow-sm space-y-5">
+                    
+                    <!-- Cabecalho da Secao com Alternador Grade/Lista e Icone de Ver Catalogo Publico -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-black/5">
+                        <div>
+                            <h3 class="text-xs uppercase tracking-[0.2em] font-medium text-black">
+                                Produtos no Catálogo (<span id="admin-products-count">0</span>)
+                            </h3>
+                        </div>
+
+                        <!-- Grupo: Alternador Grade/Lista e Botao de Visualizacao Publica -->
+                        <div class="flex items-center gap-2 self-end sm:self-auto">
+                            <!-- Alternador Grade / Lista -->
+                            <div class="flex items-center gap-1 p-1 bg-neutral-100 rounded-full border border-black/5">
+                                <button onclick="setAdminViewMode('grid')" id="btn-view-grid" title="Visualização em Grade"
+                                    class="view-mode-btn active flex items-center gap-1 px-3 py-1.5 rounded-full text-[9px] uppercase tracking-wider">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                    </svg>
+                                    <span>Grade</span>
+                                </button>
+                                <button onclick="setAdminViewMode('list')" id="btn-view-list" title="Visualização em Lista"
+                                    class="view-mode-btn text-neutral-500 flex items-center gap-1 px-3 py-1.5 rounded-full text-[9px] uppercase tracking-wider">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                                    </svg>
+                                    <span>Lista</span>
+                                </button>
+                            </div>
+
+                            <!-- Botao Icone para Ver Catalogo (Visao do Cliente sem login) -->
+                            <a href="#/" title="Ver Catálogo Público (Visão do Cliente)"
+                                class="w-8 h-8 rounded-full border border-black/15 bg-white hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all shadow-sm active:scale-95">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Ordenacao e Modo de Selecao -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <!-- Botoes de Ordenacao Rapida -->
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <button onclick="sortProductsBy('name')"
+                                class="px-3 py-2 rounded-full border border-black/15 text-neutral-800 hover:bg-black hover:text-white text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all">
+                                Nome (A a Z)
+                            </button>
+                            <button onclick="sortProductsBy('price')"
+                                class="px-3 py-2 rounded-full border border-black/15 text-neutral-800 hover:bg-black hover:text-white text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all">
+                                Preço (Mais Barato)
+                            </button>
+                            <button onclick="sortProductsBy('date')"
+                                class="px-3 py-2 rounded-full border border-black/15 text-neutral-800 hover:bg-black hover:text-white text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all">
+                                Última Atualização
+                            </button>
+                        </div>
+
+                        <!-- Botao para Ativar/Desativar Modo de Selecao -->
+                        <div>
+                            <button onclick="toggleSelectionMode()" id="btn-toggle-selection"
+                                class="px-3.5 py-2 rounded-full border border-black/20 text-neutral-700 hover:border-black hover:text-black text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
+                                <span id="selection-mode-label">Selecionar Itens</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Acoes em Lote Monocromatica -->
+                    <div id="selection-action-bar" class="hidden p-3.5 rounded-2xl bg-neutral-50 border border-black/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button onclick="toggleSelectAll()" id="btn-select-all"
+                                class="text-[9px] uppercase tracking-wider font-medium text-neutral-700 hover:text-black underline underline-offset-4">
+                                Selecionar Todos
+                            </button>
+                            <span class="text-[9px] uppercase tracking-wider text-neutral-400">
+                                <span id="selected-count" class="font-mono text-black font-semibold">0</span> selecionado(s)
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <!-- Habilitar Selecionados -->
+                            <button onclick="batchToggleActive(true)" title="Habilitar selecionados no catálogo"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black hover:text-white text-neutral-800 text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Habilitar
+                            </button>
+                            <!-- Ocultar Selecionados -->
+                            <button onclick="batchToggleActive(false)" title="Ocultar selecionados no catálogo"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black hover:text-white text-neutral-800 text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Ocultar
+                            </button>
+                            <!-- Preco ON -->
+                            <button onclick="batchTogglePrice(true)" title="Exibir preço nos itens selecionados"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black hover:text-white text-neutral-800 text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Preço ON
+                            </button>
+                            <!-- Preco OFF -->
+                            <button onclick="batchTogglePrice(false)" title="Ocultar preço nos itens selecionados"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black hover:text-white text-neutral-800 text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Preço OFF
+                            </button>
+                            <!-- Excluir Selecionados (Monocromatico) -->
+                            <button onclick="openDeleteSelectedModal()" id="btn-delete-selected" disabled
+                                class="px-3 py-1.5 rounded-lg border border-black/20 bg-neutral-100 hover:bg-black hover:text-white text-neutral-800 disabled:opacity-40 disabled:pointer-events-none text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Excluir
+                            </button>
+                            <!-- Cancelar -->
+                            <button onclick="toggleSelectionMode()"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/10 bg-white hover:bg-neutral-100 text-neutral-500 text-[9px] uppercase tracking-wider transition-all">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Container Dinamico de Produtos (Grade ou Lista) -->
+                    <div id="admin-display-container">
+                        <!-- Conteudo renderizado dinamicamente via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- SECAO 2: COLECOES NO CATALOGO (ADMIN) -->
+                <div class="border border-black/15 rounded-3xl p-4 sm:p-7 bg-white shadow-sm space-y-5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-black/5">
+                        <div>
+                            <h3 class="text-xs uppercase tracking-[0.2em] font-medium text-black">
+                                Coleções no Catálogo (<span id="admin-collections-count">0</span>)
+                            </h3>
+                        </div>
+
+                        <!-- Botao Cadastrar Nova Colecao -->
+                        <div class="flex items-center gap-2 self-end sm:self-auto">
+                            <button onclick="openCollectionModal()"
+                                class="px-4 py-2 bg-black text-white text-[9px] sm:text-[10px] tracking-[0.15em] uppercase rounded-full hover:bg-neutral-800 transition-all font-medium shadow-sm flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4" />
+                                </svg>
+                                <span>Cadastrar Nova Coleção</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Ordenacao e Modo de Selecao de Colecoes -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <!-- Botoes de Ordenacao Rapida -->
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                            <button onclick="sortCollectionsBy('name')"
+                                class="px-3 py-2 rounded-full border border-black/15 text-neutral-800 hover:bg-black hover:text-white text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all">
+                                Nome (A a Z)
+                            </button>
+                            <button onclick="sortCollectionsBy('count')"
+                                class="px-3 py-2 rounded-full border border-black/15 text-neutral-800 hover:bg-black hover:text-white text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all">
+                                Qtd Itens
+                            </button>
+                            <button onclick="sortCollectionsBy('date')"
+                                class="px-3 py-2 rounded-full border border-black/15 text-neutral-800 hover:bg-black hover:text-white text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all">
+                                Última Atualização
+                            </button>
+                        </div>
+
+                        <!-- Botao para Ativar/Desativar Modo de Selecao de Colecoes -->
+                        <div>
+                            <button onclick="toggleCollectionSelectionMode()" id="btn-toggle-collection-selection"
+                                class="px-3.5 py-2 rounded-full border border-black/20 text-neutral-700 hover:border-black hover:text-black text-[8px] sm:text-[9px] tracking-[0.12em] uppercase transition-all flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                </svg>
+                                <span id="collection-selection-mode-label">Selecionar Coleções</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Acoes em Lote de Colecoes -->
+                    <div id="collection-selection-action-bar" class="hidden p-3.5 rounded-2xl bg-neutral-50 border border-black/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button onclick="toggleSelectAllCollections()" id="btn-select-all-collections"
+                                class="text-[9px] uppercase tracking-wider font-medium text-neutral-700 hover:text-black underline underline-offset-4">
+                                Selecionar Todas
+                            </button>
+                            <span class="text-[9px] uppercase tracking-wider text-neutral-400">
+                                <span id="collection-selected-count" class="font-mono text-black font-semibold">0</span> selecionada(s)
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <!-- Habilitar Colecoes Selecionadas -->
+                            <button onclick="batchToggleCollectionsActive(true)" title="Habilitar coleções selecionadas no catálogo"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black hover:text-white text-neutral-800 text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Habilitar
+                            </button>
+                            <!-- Ocultar Colecoes Selecionadas -->
+                            <button onclick="batchToggleCollectionsActive(false)" title="Ocultar coleções selecionadas no catálogo"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/15 bg-white hover:bg-black hover:text-white text-neutral-800 text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Ocultar
+                            </button>
+                            <!-- Excluir Colecoes Selecionadas -->
+                            <button onclick="openDeleteSelectedCollectionsModal()" id="btn-delete-selected-collections" disabled
+                                class="px-3 py-1.5 rounded-lg border border-black/20 bg-neutral-100 hover:bg-black hover:text-white text-neutral-800 disabled:opacity-40 disabled:pointer-events-none text-[9px] uppercase tracking-wider transition-all font-medium">
+                                Excluir
+                            </button>
+                            <!-- Cancelar Selecao -->
+                            <button onclick="toggleCollectionSelectionMode()"
+                                class="px-2.5 py-1.5 rounded-lg border border-black/10 bg-white hover:bg-neutral-100 text-neutral-500 text-[9px] uppercase tracking-wider transition-all">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="admin-collections-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Colecoes renderizadas dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- SECAO 3: FORMULARIO DE PERSONALIZACAO DE TEXTOS DO CATALOGO -->
+                <div class="border border-black/15 rounded-3xl p-5 sm:p-7 bg-white shadow-sm space-y-5">
+                    <div class="pb-3 border-b border-black/5">
+                        <h3 class="text-xs uppercase tracking-[0.2em] font-medium text-black">
+                            Personalização de Textos do Catálogo
+                        </h3>
+                    </div>
+
+                    <form id="catalog-settings-form" onsubmit="handleSaveCatalogSettings(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                                Título Principal
+                            </label>
+                            <input type="text" id="settings-title" required
+                                class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                                placeholder="Ex: Catálogo Ybera">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                                Subtítulo
+                            </label>
+                            <input type="text" id="settings-subtitle" required
+                                class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                                placeholder="Ex: Paris • Luxury Hair Care">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                                Texto do Rodapé
+                            </label>
+                            <input type="text" id="settings-footer" required
+                                class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                                placeholder="Ex: Ybera Paris © All Rights Reserved • Minimalist Catalog">
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <button type="submit"
+                                class="px-5 py-3 bg-black text-white text-[10px] tracking-[0.2em] uppercase rounded-full hover:bg-neutral-800 active:scale-98 transition-all shadow-md font-medium">
+                                Salvar Textos do Catálogo
+                            </button>
+                            <button type="button" onclick="restoreDefaultSettings()"
+                                class="px-4 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[10px] tracking-[0.15em] uppercase rounded-full transition-all">
+                                Restaurar Padrão
+                            </button>
+                        </div>
+                        <div id="settings-success-msg" class="hidden text-[10px] text-green-700 tracking-wider py-1 font-medium">
+                            Configurações salvas com sucesso no catálogo.
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= RODA-PE ================= -->
+    <footer class="w-full py-6 border-t border-black/10 mt-auto px-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <span id="global-footer-text" class="text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-neutral-400">
+                Ybera Paris © All Rights Reserved • Minimalist Catalog
+            </span>
+
+            <!-- Icone de Login no mesmo estilo minimalista sem texto e sem emojis -->
+            <a href="#/login" id="footer-login-btn" title="Acesso Administrativo"
+                class="w-8 h-8 rounded-full border border-black/10 flex items-center justify-center text-neutral-400 hover:text-black hover:border-black transition-all bg-white hover:bg-neutral-50 shadow-sm active:scale-95">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL OVERLAY: ADICIONAR / EDITAR PRODUTO ================= -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl bg-white border border-black/20 rounded-3xl p-5 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            
+            <!-- Cabecalho do Modal -->
+            <div class="flex justify-between items-center mb-5 pb-3 border-b border-black/5">
+                <div>
+                    <h3 id="modal-form-title" class="font-serif text-sm sm:text-base uppercase tracking-[0.2em] font-medium text-black">
+                        Adicionar Novo Item
+                    </h3>
+                    <p class="text-[9px] uppercase tracking-[0.15em] text-neutral-400 mt-0.5">
+                        Preencha as informações do produto para o catálogo
+                    </p>
+                </div>
+                <button onclick="closeProductModal()" title="Fechar Janela"
+                    class="w-8 h-8 rounded-full border border-black/10 hover:border-black flex items-center justify-center text-neutral-400 hover:text-black transition-all active:scale-90">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Formulario no Modal -->
+            <form id="product-form" onsubmit="handleSaveProduct(event)" class="space-y-4">
+                <input type="hidden" id="product-id">
+
+                <!-- Link / URL do Item com Botoes de Lupa e Limpar -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                        Link / URL do Item *
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <input type="url" id="product-url" required
+                            placeholder="https://www.ybera.com/produto/..."
+                            class="flex-grow px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                            oninput="debounceFetchMetadata(this.value)">
+
+                        <!-- Botao Lupa (Buscar Metadados Manualmente) -->
+                        <button type="button" onclick="triggerManualMetadataFetch()" title="Buscar Metadados Manualmente"
+                            class="w-10 h-10 flex-shrink-0 rounded-xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </button>
+
+                        <!-- Botao X (Limpar Campo de URL) -->
+                        <button type="button" onclick="clearUrlField()" title="Limpar Campo"
+                            class="w-10 h-10 flex-shrink-0 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-200 text-neutral-500 flex items-center justify-center transition-all active:scale-90">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="text-[9px] text-neutral-400 mt-1">
+                        Cole a URL do produto para buscar título, imagem, preço e SKU automaticamente.
+                    </p>
+                    <div id="metadata-loader" class="hidden text-[9px] uppercase tracking-wider text-neutral-600 font-medium mt-1 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 animate-spin-custom text-black" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                        <span>Buscando metadados do produto...</span>
+                    </div>
+                </div>
+
+                <!-- Titulo do Produto -->
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                        Título do Item *
+                    </label>
+                    <input type="text" id="product-title" required
+                        placeholder="Ex: KIT LISO PERFEITO FASHION GOLD"
+                        class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors uppercase">
+                </div>
+
+                <!-- Imagem do Produto com Botoes de Acao e PREVIEW AMPLIADA -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start pt-1">
+                    <!-- Controles de Imagem -->
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                                Imagem do Item (URL) *
+                            </label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="text" id="product-image-url"
+                                    placeholder="https://lojaybera.fbitsstatic.net/img/..."
+                                    class="flex-grow px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                                    oninput="updateImagePreview(this.value)">
+
+                                <!-- Botao Lupa (Buscar Imagem) -->
+                                <button type="button" onclick="triggerManualImageLoad()" title="Carregar Imagem"
+                                    class="w-10 h-10 flex-shrink-0 rounded-xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                </button>
+
+                                <!-- Botao X (Limpar Imagem) -->
+                                <button type="button" onclick="clearImageField()" title="Limpar Imagem"
+                                    class="w-10 h-10 flex-shrink-0 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-200 text-neutral-500 flex items-center justify-center transition-all active:scale-90">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-[9px] tracking-wider uppercase text-neutral-700 transition-colors shadow-sm active:scale-98">
+                                <svg class="w-3.5 h-3.5 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                                Upload Imagem Local
+                                <input type="file" id="product-image-file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                            </label>
+                            <span id="upload-status" class="text-[9px] text-neutral-400 ml-2"></span>
+                        </div>
+                    </div>
+
+                    <!-- Pre-visualizacao Ampliada com Indicador de Carregamento Giratorio -->
+                    <div class="flex flex-col items-center">
+                        <span class="text-[9px] uppercase tracking-[0.18em] text-neutral-500 font-medium mb-1.5">Pré-visualização da Imagem</span>
+                        <div class="w-full h-48 sm:h-52 rounded-2xl bg-neutral-50 border border-neutral-200 p-3 flex flex-col items-center justify-center overflow-hidden shadow-inner relative group">
+                            <!-- Spinner de Carregamento -->
+                            <div id="image-loading-spinner" class="hidden flex flex-col items-center justify-center text-center p-3">
+                                <svg class="w-8 h-8 text-black animate-spin-custom mb-2" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                                </svg>
+                                <span class="text-[8px] uppercase tracking-widest text-neutral-500">Carregando imagem...</span>
+                            </div>
+
+                            <img id="image-preview" src="" alt="Prévia Ampliada" class="hidden max-h-full max-w-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105">
+                            
+                            <div id="image-placeholder" class="flex flex-col items-center justify-center text-center p-3">
+                                <svg class="w-8 h-8 text-neutral-300 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <span class="text-[8px] text-neutral-400 uppercase tracking-widest">Nenhuma foto carregada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preco e Visibilidade de Preco -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                            Preço (R$)
+                        </label>
+                        <input type="number" step="0.01" min="0" id="product-price"
+                            placeholder="Ex: 199.90"
+                            class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors">
+                    </div>
+
+                    <div class="flex flex-col justify-end">
+                        <label class="flex items-center gap-2.5 cursor-pointer py-2.5">
+                            <input type="checkbox" id="product-show-price"
+                                class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black">
+                            <span class="text-[10px] uppercase tracking-[0.12em] text-neutral-700">
+                                Exibir preço no catálogo público
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Codigo SKU e Visibilidade no Catalogo -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 items-center">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                            Código SKU (Uso interno administrativo)
+                        </label>
+                        <input type="text" id="product-sku"
+                            placeholder="Ex: 151550"
+                            class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors">
+                    </div>
+
+                    <div class="flex flex-col justify-end pt-2 sm:pt-4">
+                        <label class="flex items-center gap-2.5 cursor-pointer py-1">
+                            <input type="checkbox" id="product-active" checked
+                                class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black">
+                            <span class="text-[10px] uppercase tracking-[0.12em] text-neutral-700 font-medium">
+                                Habilitar item no catálogo oficial
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Botoes de Acao do Modal -->
+                <div class="pt-3 flex items-center justify-end gap-2 border-t border-black/5">
+                    <button type="button" onclick="closeProductModal()"
+                        class="px-5 py-3 rounded-full border border-black/15 text-neutral-700 hover:bg-neutral-100 text-[10px] tracking-[0.15em] uppercase transition-all font-medium">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="save-product-btn"
+                        class="px-6 py-3 bg-black text-white text-[10px] tracking-[0.2em] uppercase rounded-full hover:bg-neutral-800 active:scale-98 transition-all shadow-md font-medium">
+                        Salvar Produto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL OVERLAY: CADASTRAR / EDITAR COLECAO ================= -->
+    <div id="collection-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="w-full max-w-2xl bg-white border border-black/15 rounded-3xl p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-black/5 mb-5">
+                <div>
+                    <h3 id="collection-modal-title" class="font-serif text-base sm:text-lg uppercase tracking-[0.18em] font-medium text-black">
+                        Cadastrar Nova Coleção
+                    </h3>
+                </div>
+                <button type="button" onclick="closeCollectionModal()"
+                    class="w-8 h-8 rounded-full border border-black/10 flex items-center justify-center text-neutral-400 hover:text-black hover:border-black transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="collection-form" onsubmit="handleSaveCollection(event)" class="space-y-4">
+                <input type="hidden" id="collection-id">
+
+                <!-- Titulo e Subtitulo -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                            Título da Coleção *
+                        </label>
+                        <input type="text" id="collection-title" required
+                            class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                            placeholder="Ex: LINHA FASHION GOLD">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700 mb-1">
+                            Subtítulo / Descrição Curta
+                        </label>
+                        <input type="text" id="collection-subtitle"
+                            class="w-full px-3.5 py-2.5 text-xs bg-neutral-50 border border-neutral-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                            placeholder="Ex: Alinhamento, Brilho e Tratamento Profissional">
+                    </div>
+                </div>
+
+                <!-- Previa Automatica da Capa (Mosaico 2x2) -->
+                <div class="pt-3 border-t border-black/5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700">
+                            Prévia da Capa (Mosaico Automático)
+                        </span>
+                        <span class="text-[8px] uppercase tracking-wider text-neutral-400">
+                            3 primeiros itens definem a capa
+                        </span>
+                    </div>
+
+                    <div id="collection-modal-cover-preview" class="p-3 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-center">
+                        <!-- Renderizado dinamicamente via JS -->
+                    </div>
+                </div>
+
+                <!-- Selecao e Reordenacao de Produtos da Colecao -->
+                <div class="pt-3 border-t border-black/5 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-[10px] uppercase tracking-[0.15em] font-medium text-neutral-700">
+                            Produtos da Coleção e Ordem de Exibição
+                        </label>
+                    </div>
+
+                    <div id="collection-products-manager" class="max-h-60 overflow-y-auto p-2.5 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+                        <!-- Lista interativa com checkboxes e botoes de reordenacao -->
+                    </div>
+                </div>
+
+                <!-- Visibilidade da Colecao -->
+                <div class="pt-2 border-t border-black/5">
+                    <label class="flex items-center gap-2.5 cursor-pointer py-1">
+                        <input type="checkbox" id="collection-active" checked
+                            class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black">
+                        <span class="text-[10px] uppercase tracking-[0.12em] text-neutral-700 font-medium">
+                            Habilitar coleção no catálogo oficial
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Botoes de Acao do Modal -->
+                <div class="pt-4 flex items-center justify-end gap-2 border-t border-black/5">
+                    <button type="button" onclick="closeCollectionModal()"
+                        class="px-5 py-3 rounded-full border border-black/15 text-neutral-700 hover:bg-neutral-100 text-[10px] tracking-[0.15em] uppercase transition-all font-medium">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="px-6 py-3 bg-black text-white text-[10px] tracking-[0.2em] uppercase rounded-full hover:bg-neutral-800 active:scale-98 transition-all shadow-md font-medium">
+                        Salvar Coleção
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL OVERLAY: CONFIRMACAO DE EXCLUSAO MONOCROMATICO ================= -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-white border border-black/15 rounded-3xl p-6 sm:p-7 shadow-2xl text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full border border-black/10 bg-neutral-100 flex items-center justify-center text-neutral-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-base uppercase tracking-[0.15em] font-medium text-black mb-1">
+                Confirmar Exclusão
+            </h3>
+            <p id="confirm-modal-desc" class="text-xs text-neutral-500 tracking-wide mb-6">
+                Tem certeza que deseja excluir os itens selecionados?
+            </p>
+            <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="closeConfirmModal()"
+                    class="w-1/2 py-2.5 rounded-full border border-black/15 text-neutral-700 hover:bg-neutral-100 text-[10px] tracking-[0.15em] uppercase transition-all font-medium">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-modal-btn" onclick="executeConfirmedDeletion()"
+                    class="w-1/2 py-2.5 rounded-full bg-black hover:bg-neutral-800 text-white text-[10px] tracking-[0.15em] uppercase transition-all font-medium shadow-md">
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= LOGICA DA APLICACAO SPA ================= -->
+    <script>
+        // Credenciais padrao do administrador
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = 'ybera2026';
+
+        // Configuracoes padrao de texto
+        const DEFAULT_SETTINGS = {
+            title: 'Catálogo Ybera',
+            subtitle: 'Paris • Luxury Hair Care',
+            footer: 'Ybera Paris © All Rights Reserved • Minimalist Catalog'
+        };
+
+        // Estado da aplicacao
+        let adminViewMode = 'grid';
+        let isSelectionMode = false;
+        let selectedProductIds = new Set();
+        let pendingDeleteAction = null; // Funcao de callback apos confirmacao
+
+        // Base de dados inicial do catalogo
+        const INITIAL_PRODUCTS = [
+            {
+                id: 'prod-1',
+                title: 'PAINEL PARCEIRO',
+                url: 'https://www.ybera.com/shareCart?cartId=0de3a0a9-e226-484d-907d-a668222764ef&parceiro=54686',
+                imageUrl: 'https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420&v=202608111530?w=&h=',
+                price: 0,
+                showPrice: false,
+                active: true,
+                sku: '151550',
+                updatedAt: Date.now() - 400000
+            },
+            {
+                id: 'prod-2',
+                title: 'MÊS DA PROGRESSIVA',
+                url: 'https://www.ybera.com/mes-da-progressiva?parceiro=54686',
+                imageUrl: 'https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-shampoo-liso-perfeito-500ml-ybera-fashion-gold-151594/338235-6.jpg?w=420&h=420&v=202608131119?w=&h=',
+                price: 0,
+                showPrice: false,
+                active: true,
+                sku: '151594',
+                updatedAt: Date.now() - 300000
+            },
+            {
+                id: 'prod-3',
+                title: 'KIT LISO PERFEITO',
+                url: 'https://www.ybera.com/produto/kit-liso-perfeito-shampoo-liso-perfeito-500ml-fashion-gold-151303?parceiro=54686',
+                imageUrl: 'https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-shampoo-liso-perfeito-500ml-ybera-fashion-gold-151594/338235-2.jpg?w=420&h=420&v=202608131119?w=&h=',
+                price: 199.90,
+                showPrice: false,
+                active: true,
+                sku: '151303',
+                updatedAt: Date.now() - 200000
+            },
+            {
+                id: 'prod-4',
+                title: 'OFERTAS EXCLUSIVAS',
+                url: 'https://www.ybera.com/mes-da-progressiva?parceiro=54686',
+                imageUrl: 'https://lojaybera.fbitsstatic.net/img/p/escova-progressiva-1kg-fashion-gold-151237/337808-1.jpg?w=420&h=420&v=202607210736?w=&h=',
+                price: 0,
+                showPrice: false,
+                active: true,
+                sku: '151237',
+                updatedAt: Date.now() - 100000
+            },
+            {
+                id: 'prod-5',
+                title: 'KIM SABINO SHOPPER',
+                url: 'https://www.ybera.com/?parceiro=54686',
+                imageUrl: 'https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420',
+                price: 0,
+                showPrice: false,
+                active: true,
+                sku: '151100',
+                updatedAt: Date.now() - 50000
+            }
+        ];
+
+        // Base de dados inicial de colecoes
+        const INITIAL_COLLECTIONS = [
+            {
+                id: 'col-1',
+                title: 'Coleção Completa',
+                subtitle: 'Linha com 5 produtos exclusivos',
+                active: true,
+                productIds: ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5'],
+                updatedAt: Date.now() - 500000
+            },
+            {
+                id: 'col-2',
+                title: 'Linha Fashion Gold',
+                subtitle: 'Alinhamento capilar e hidratação profunda',
+                active: true,
+                productIds: ['prod-1', 'prod-2', 'prod-3'],
+                updatedAt: Date.now() - 400000
+            },
+            {
+                id: 'col-3',
+                title: 'Mês da Progressiva',
+                subtitle: 'Tratamentos intensivos profissionais',
+                active: true,
+                productIds: ['prod-4'],
+                updatedAt: Date.now() - 300000
+            }
+        ];
+
+        // ================= CONFIGURACOES GLOBAIS DE TEXTO =================
+        function getStoredSettings() {
+            try {
+                const stored = localStorage.getItem('ybera_catalog_settings');
+                if (stored) return JSON.parse(stored);
+            } catch (e) {
+                console.error('Erro ao ler configuracoes do catalogo:', e);
+            }
+            return DEFAULT_SETTINGS;
+        }
+
+        function saveStoredSettings(settings) {
+            try {
+                localStorage.setItem('ybera_catalog_settings', JSON.stringify(settings));
+            } catch (e) {
+                console.error('Erro ao salvar configuracoes do catalogo:', e);
+            }
+            applyGlobalSettings(settings);
+        }
+
+        function applyGlobalSettings(settings) {
+            const current = settings || getStoredSettings();
+            const headerTitle = document.getElementById('global-header-title');
+            const headerSubtitle = document.getElementById('global-header-subtitle');
+            const footerText = document.getElementById('global-footer-text');
+            const inputTitle = document.getElementById('settings-title');
+            const inputSubtitle = document.getElementById('settings-subtitle');
+            const inputFooter = document.getElementById('settings-footer');
+
+            if (headerTitle) headerTitle.textContent = current.title || DEFAULT_SETTINGS.title;
+            if (headerSubtitle) headerSubtitle.textContent = current.subtitle || DEFAULT_SETTINGS.subtitle;
+            if (footerText) footerText.textContent = current.footer || DEFAULT_SETTINGS.footer;
+
+            if (inputTitle) inputTitle.value = current.title || DEFAULT_SETTINGS.title;
+            if (inputSubtitle) inputSubtitle.value = current.subtitle || DEFAULT_SETTINGS.subtitle;
+            if (inputFooter) inputFooter.value = current.footer || DEFAULT_SETTINGS.footer;
+        }
+
+        function handleSaveCatalogSettings(event) {
+            event.preventDefault();
+            const inputTitle = document.getElementById('settings-title');
+            const inputSubtitle = document.getElementById('settings-subtitle');
+            const inputFooter = document.getElementById('settings-footer');
+            const successMsg = document.getElementById('settings-success-msg');
+
+            const updatedSettings = {
+                title: inputTitle ? inputTitle.value.trim() : DEFAULT_SETTINGS.title,
+                subtitle: inputSubtitle ? inputSubtitle.value.trim() : DEFAULT_SETTINGS.subtitle,
+                footer: inputFooter ? inputFooter.value.trim() : DEFAULT_SETTINGS.footer
+            };
+
+            saveStoredSettings(updatedSettings);
+
+            if (successMsg) {
+                successMsg.classList.remove('hidden');
+                setTimeout(() => successMsg.classList.add('hidden'), 3000);
+            }
+        }
+
+        function restoreDefaultSettings() {
+            saveStoredSettings(DEFAULT_SETTINGS);
+            applyGlobalSettings(DEFAULT_SETTINGS);
+            const successMsg = document.getElementById('settings-success-msg');
+            if (successMsg) {
+                successMsg.textContent = 'Textos padrão restaurados com sucesso.';
+                successMsg.classList.remove('hidden');
+                setTimeout(() => successMsg.classList.add('hidden'), 3000);
+            }
+        }
+
+        // ================= GESTAO DE PRODUTOS =================
+        function getStoredProducts() {
+            try {
+                const stored = localStorage.getItem('ybera_catalog_products');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.error('Erro ao ler produtos do LocalStorage:', e);
+            }
+            saveStoredProducts(INITIAL_PRODUCTS);
+            return INITIAL_PRODUCTS;
+        }
+
+        function saveStoredProducts(products) {
+            try {
+                localStorage.setItem('ybera_catalog_products', JSON.stringify(products));
+            } catch (e) {
+                console.error('Erro ao salvar produtos no LocalStorage:', e);
+            }
+        }
+
+        // ================= GESTAO DE COLECOES =================
+        function getStoredCollections() {
+            try {
+                const stored = localStorage.getItem('ybera_catalog_collections');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                console.error('Erro ao ler coleções do LocalStorage:', e);
+            }
+            saveStoredCollections(INITIAL_COLLECTIONS);
+            return INITIAL_COLLECTIONS;
+        }
+
+        function saveStoredCollections(collections) {
+            try {
+                localStorage.setItem('ybera_catalog_collections', JSON.stringify(collections));
+            } catch (e) {
+                console.error('Erro ao salvar coleções no LocalStorage:', e);
+            }
+        }
+
+        // ================= AUTENTICACAO =================
+        function isAuthenticated() {
+            return localStorage.getItem('ybera_admin_session') === 'true';
+        }
+
+        function setAuthenticated(status) {
+            if (status) {
+                localStorage.setItem('ybera_admin_session', 'true');
+            } else {
+                localStorage.removeItem('ybera_admin_session');
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('login-username');
+            const passwordInput = document.getElementById('login-password');
+            const errorNotice = document.getElementById('login-error');
+
+            const username = usernameInput ? usernameInput.value.trim() : '';
+            const password = passwordInput ? passwordInput.value.trim() : '';
+
+            if (username === ADMIN_USER && password === ADMIN_PASS) {
+                setAuthenticated(true);
+                if (errorNotice) errorNotice.classList.add('hidden');
+                if (usernameInput) usernameInput.value = '';
+                if (passwordInput) passwordInput.value = '';
+                window.location.hash = '#/catalago';
+            } else {
+                if (errorNotice) errorNotice.classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            setAuthenticated(false);
+            window.location.hash = '#/';
+        }
+
+        // ================= ROTEAMENTO SPA =================
+        function handleRoute() {
+            const fullHash = window.location.hash || '#/';
+            const hashParts = fullHash.split('?');
+            const baseRoute = hashParts[0];
+            const queryString = hashParts[1] || '';
+
+            const catalogView = document.getElementById('view-catalog');
+            const loginView = document.getElementById('view-login');
+            const catalagoView = document.getElementById('view-catalago');
+            const collectionDetailView = document.getElementById('view-collection-detail');
+
+            const mainHeader = document.getElementById('main-header');
+
+            [catalogView, loginView, catalagoView, collectionDetailView].forEach(view => {
+                if (view) view.classList.remove('active');
+            });
+
+            applyGlobalSettings();
+
+            if (baseRoute === '#/login') {
+                if (mainHeader) mainHeader.classList.remove('hidden');
+                if (isAuthenticated()) {
+                    window.location.hash = '#/catalago';
+                    return;
+                }
+                if (loginView) loginView.classList.add('active');
+            } else if (baseRoute === '#/catalago') {
+                if (mainHeader) mainHeader.classList.add('hidden');
+                if (!isAuthenticated()) {
+                    window.location.hash = '#/login';
+                    return;
+                }
+                if (catalagoView) catalagoView.classList.add('active');
+                renderAdminDisplay();
+                renderAdminCollections();
+            } else if (baseRoute === '#/colecao') {
+                if (mainHeader) mainHeader.classList.remove('hidden');
+                if (collectionDetailView) collectionDetailView.classList.add('active');
+                const params = new URLSearchParams(queryString);
+                const colId = params.get('id');
+                renderCollectionDetail(colId);
+            } else {
+                if (mainHeader) mainHeader.classList.remove('hidden');
+                if (catalogView) catalogView.classList.add('active');
+                renderPublicCatalog();
+                renderPublicCollections();
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('hashchange', handleRoute);
+        window.addEventListener('DOMContentLoaded', () => {
+            handleRoute();
+            applyGlobalSettings();
+        });
+
+        // ================= CATALOGO PUBLICO =================
+        function renderPublicCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const emptyNotice = document.getElementById('catalog-empty');
+            if (!grid) return;
+
+            const allProducts = getStoredProducts();
+            const products = allProducts.filter(prod => prod.active !== false);
+
+            if (products.length === 0) {
+                grid.innerHTML = '';
+                if (emptyNotice) emptyNotice.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyNotice) emptyNotice.classList.add('hidden');
+
+            grid.innerHTML = products.map(prod => {
+                const priceHtml = (prod.showPrice && prod.price && Number(prod.price) > 0)
+                    ? `<span class="text-[10px] tracking-wider text-neutral-600 font-light mt-1">R$ ${Number(prod.price).toFixed(2).replace('.', ',')}</span>`
+                    : '';
+
+                return `
+                <a href="${escapeHtml(prod.url)}" target="_blank" rel="noopener noreferrer"
+                    class="group border border-black/15 hover:border-black rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-between text-center aspect-square hover:shadow-lg transition-all duration-300 bg-white">
+                    <div class="w-full h-3/4 flex items-center justify-center p-2 rounded-2xl bg-neutral-50 border border-neutral-100">
+                        <img src="${escapeHtml(prod.imageUrl)}"
+                            alt="${escapeHtml(prod.title)}"
+                            class="max-h-full max-w-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                    </div>
+                    <div class="flex flex-col items-center justify-center mt-2 px-1">
+                        <h2 class="text-[11px] sm:text-xs tracking-[0.15em] font-medium uppercase text-black line-clamp-2">
+                            ${escapeHtml(prod.title)}
+                        </h2>
+                        ${priceHtml}
+                    </div>
+                </a>
+                `;
+            }).join('');
+        }
+
+        // ================= GERADOR DE MOSAICO DE COLECOES (COMPARTILHADO) =================
+        // ================= GERADOR DE MOSAICO DE IMAGENS DA COLECAO =================
+        function generateCollectionMosaicHtml(colProducts, selectedCoverIndex) {
+            const totalCount = colProducts.length;
+
+            if (totalCount === 0) {
+                return `
+                    <div class="h-44 sm:h-48 rounded-2xl bg-neutral-50 border border-dashed border-neutral-200 p-4 flex flex-col items-center justify-center text-center my-3">
+                        <span class="text-[9px] uppercase tracking-wider text-neutral-400">Nenhum produto cadastrado nesta coleção</span>
+                    </div>
+                `;
+            }
+
+            // Modo Capa Única Focada (Capa 1, Capa 2 ou Capa 3 selecionada individualmente)
+            if (selectedCoverIndex !== null && selectedCoverIndex !== undefined && colProducts[selectedCoverIndex]) {
+                const slots = [0, 1, 2, 3];
+                return `
+                    <div class="grid grid-cols-2 gap-2 my-3 p-2 rounded-2xl bg-neutral-50 border border-neutral-100">
+                        ${slots.map(i => {
+                            if (i === selectedCoverIndex) {
+                                return `
+                                    <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-200">
+                                        <img src="${escapeHtml(colProducts[i].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy"
+                                            onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                                    </div>
+                                `;
+                            } else {
+                                return `
+                                    <div class="rounded-xl bg-white border-2 border-black aspect-square"></div>
+                                `;
+                            }
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            if (totalCount === 1) {
+                return `
+                    <div class="h-44 sm:h-48 rounded-2xl bg-neutral-50 border border-neutral-100 p-3 flex items-center justify-center my-3 overflow-hidden">
+                        <img src="${escapeHtml(colProducts[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded-xl group-hover:scale-105 transition-transform" loading="lazy"
+                            onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                    </div>
+                `;
+            }
+
+            if (totalCount === 2) {
+                return `
+                    <div class="grid grid-cols-2 gap-2 my-3 p-2 rounded-2xl bg-neutral-50 border border-neutral-100 h-44 sm:h-48 items-center">
+                        <div class="rounded-xl bg-white p-2 h-full flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                        <div class="rounded-xl bg-white p-2 h-full flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (totalCount === 3) {
+                return `
+                    <div class="grid grid-cols-2 gap-2 my-3 p-2 rounded-2xl bg-neutral-50 border border-neutral-100">
+                        <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                        <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                        <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[2].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                        <div class="rounded-xl bg-neutral-100/50 border border-dashed border-neutral-200 aspect-square flex items-center justify-center">
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (totalCount === 4) {
+                return `
+                    <div class="grid grid-cols-2 gap-2 my-3 p-2 rounded-2xl bg-neutral-50 border border-neutral-100">
+                        <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                        <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                        <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[2].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                        <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                            <img src="${escapeHtml(colProducts[3].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                        </div>
+                    </div>
+                `;
+            }
+
+            // totalCount >= 5
+            const remaining = totalCount - 3;
+            const itemsLabel = remaining === 1 ? 'item' : 'itens';
+            return `
+                <div class="grid grid-cols-2 gap-2 my-3 p-2 rounded-2xl bg-neutral-50 border border-neutral-100">
+                    <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                        <img src="${escapeHtml(colProducts[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                    </div>
+                    <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                        <img src="${escapeHtml(colProducts[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                    </div>
+                    <div class="rounded-xl bg-white p-1.5 aspect-square flex items-center justify-center overflow-hidden border border-neutral-100">
+                        <img src="${escapeHtml(colProducts[2].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform" loading="lazy">
+                    </div>
+                    <div class="rounded-xl bg-neutral-100 border border-neutral-200 aspect-square flex flex-col items-center justify-center p-2 text-center group-hover:bg-neutral-200 transition-colors">
+                        <span class="font-serif text-sm sm:text-base font-semibold tracking-wider text-black">+ ${remaining}</span>
+                        <span class="text-[8px] uppercase tracking-wider text-neutral-500 font-medium">${itemsLabel}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ================= COLECOES PUBLICAS =================
+        function renderPublicCollections() {
+            const grid = document.getElementById('catalog-collections-grid');
+            const emptyNotice = document.getElementById('catalog-collections-empty');
+            if (!grid) return;
+
+            const allCollections = getStoredCollections();
+            const collections = allCollections.filter(c => c.active !== false);
+            const allProducts = getStoredProducts();
+
+            if (collections.length === 0) {
+                grid.innerHTML = '';
+                if (emptyNotice) emptyNotice.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyNotice) emptyNotice.classList.add('hidden');
+
+            grid.innerHTML = collections.map(col => {
+                const colProducts = (col.productIds || [])
+                    .map(pid => allProducts.find(p => p.id === pid))
+                    .filter(Boolean);
+
+                const totalCount = colProducts.length;
+                const mosaicHtml = generateCollectionMosaicHtml(colProducts, col.selectedCoverIndex);
+
+                return `
+                <a href="#/colecao?id=${encodeURIComponent(col.id)}"
+                    class="group border border-black/15 hover:border-black rounded-3xl p-4 sm:p-5 bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    
+                    <!-- Cabecalho do Card da Colecao -->
+                    <div class="flex items-start justify-between gap-2 pb-2">
+                        <div class="min-w-0">
+                            <h3 class="font-serif text-sm sm:text-base tracking-[0.15em] font-medium uppercase text-black truncate group-hover:underline">
+                                ${escapeHtml(col.title)}
+                            </h3>
+                            <p class="text-[9px] uppercase tracking-[0.18em] text-neutral-400 mt-0.5 truncate font-light">
+                                ${escapeHtml(col.subtitle || 'Coleção Exclusiva')}
+                            </p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-[8px] uppercase tracking-widest text-neutral-600 font-medium whitespace-nowrap flex-shrink-0">
+                            ${totalCount} ${totalCount === 1 ? 'item' : 'itens'}
+                        </span>
+                    </div>
+
+                    ${mosaicHtml}
+
+                    <!-- Rodape com Link de Abertura -->
+                    <div class="pt-2 border-t border-black/5 flex items-center justify-between">
+                        <span class="text-[9px] uppercase tracking-[0.2em] font-medium text-black group-hover:underline inline-flex items-center gap-1.5">
+                            Abrir Coleção
+                        </span>
+                        <svg class="w-3.5 h-3.5 text-black group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+
+                </a>
+                `;
+            }).join('');
+        }
+
+        // ================= DETALHES DA COLECAO (VIEW DEDICADA) =================
+        function renderCollectionDetail(collectionId) {
+            const grid = document.getElementById('collection-detail-grid');
+            const titleElem = document.getElementById('collection-detail-title');
+            const subtitleElem = document.getElementById('collection-detail-subtitle');
+            const countElem = document.getElementById('collection-detail-count');
+            if (!grid) return;
+
+            const allCollections = getStoredCollections();
+            const col = allCollections.find(c => c.id === collectionId) || allCollections[0];
+
+            if (!col) {
+                if (titleElem) titleElem.textContent = 'Coleção não encontrada';
+                if (subtitleElem) subtitleElem.textContent = 'Retorne ao catálogo geral';
+                grid.innerHTML = '';
+                return;
+            }
+
+            if (titleElem) titleElem.textContent = col.title;
+            if (subtitleElem) subtitleElem.textContent = col.subtitle || 'Linha Exclusiva Ybera Paris';
+
+            const allProducts = getStoredProducts();
+            const colProducts = (col.productIds || [])
+                .map(pid => allProducts.find(p => p.id === pid))
+                .filter(Boolean);
+
+            if (countElem) countElem.textContent = `${colProducts.length} ${colProducts.length === 1 ? 'item' : 'itens'}`;
+
+            if (colProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 text-center py-12 text-neutral-400">
+                        <p class="text-xs uppercase tracking-[0.2em]">Nenhum produto cadastrado nesta coleção no momento</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = colProducts.map(prod => {
+                const priceHtml = (prod.showPrice && prod.price && Number(prod.price) > 0)
+                    ? `<span class="text-[10px] tracking-wider text-neutral-600 font-light mt-1">R$ ${Number(prod.price).toFixed(2).replace('.', ',')}</span>`
+                    : '';
+
+                return `
+                <a href="${escapeHtml(prod.url)}" target="_blank" rel="noopener noreferrer"
+                    class="group border border-black/15 hover:border-black rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-between text-center aspect-square hover:shadow-lg transition-all duration-300 bg-white">
+                    <div class="w-full h-3/4 flex items-center justify-center p-2 rounded-2xl bg-neutral-50 border border-neutral-100">
+                        <img src="${escapeHtml(prod.imageUrl)}"
+                            alt="${escapeHtml(prod.title)}"
+                            class="max-h-full max-w-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                    </div>
+                    <div class="flex flex-col items-center justify-center mt-2 px-1">
+                        <h2 class="text-[11px] sm:text-xs tracking-[0.15em] font-medium uppercase text-black line-clamp-2">
+                            ${escapeHtml(prod.title)}
+                        </h2>
+                        ${priceHtml}
+                    </div>
+                </a>
+                `;
+            }).join('');
+        }
+
+        // ================= ALTERNADOR DE MODO GRADE / LISTA =================
+        function setAdminViewMode(mode) {
+            adminViewMode = mode;
+            const btnGrid = document.getElementById('btn-view-grid');
+            const btnList = document.getElementById('btn-view-list');
+
+            if (mode === 'grid') {
+                if (btnGrid) {
+                    btnGrid.classList.add('active');
+                    btnGrid.classList.remove('text-neutral-500');
+                }
+                if (btnList) {
+                    btnList.classList.remove('active');
+                    btnList.classList.add('text-neutral-500');
+                }
+            } else {
+                if (btnList) {
+                    btnList.classList.add('active');
+                    btnList.classList.remove('text-neutral-500');
+                }
+                if (btnGrid) {
+                    btnGrid.classList.remove('active');
+                    btnGrid.classList.add('text-neutral-500');
+                }
+            }
+
+            renderAdminDisplay();
+        }
+
+        // ================= MODO DE SELECAO MULTIPLA =================
+        function toggleSelectionMode() {
+            isSelectionMode = !isSelectionMode;
+            selectedProductIds.clear();
+
+            const actionBar = document.getElementById('selection-action-bar');
+            const toggleBtn = document.getElementById('btn-toggle-selection');
+            const toggleLabel = document.getElementById('selection-mode-label');
+
+            if (isSelectionMode) {
+                if (actionBar) actionBar.classList.remove('hidden');
+                if (toggleBtn) {
+                    toggleBtn.classList.add('bg-black', 'text-white', 'border-black');
+                    toggleBtn.classList.remove('text-neutral-700');
+                }
+                if (toggleLabel) toggleLabel.textContent = 'Sair da Seleção';
+            } else {
+                if (actionBar) actionBar.classList.add('hidden');
+                if (toggleBtn) {
+                    toggleBtn.classList.remove('bg-black', 'text-white', 'border-black');
+                    toggleBtn.classList.add('text-neutral-700');
+                }
+                if (toggleLabel) toggleLabel.textContent = 'Selecionar Itens';
+            }
+
+            updateSelectionCounters();
+            renderAdminDisplay();
+        }
+
+        function toggleProductSelection(id, event) {
+            if (event) event.stopPropagation();
+            if (selectedProductIds.has(id)) {
+                selectedProductIds.delete(id);
+            } else {
+                selectedProductIds.add(id);
+            }
+            updateSelectionCounters();
+            renderAdminDisplay();
+        }
+
+        function toggleSelectAll() {
+            const products = getStoredProducts();
+            const btnSelectAll = document.getElementById('btn-select-all');
+
+            if (selectedProductIds.size === products.length) {
+                selectedProductIds.clear();
+                if (btnSelectAll) btnSelectAll.textContent = 'Selecionar Todos';
+            } else {
+                products.forEach(p => selectedProductIds.add(p.id));
+                if (btnSelectAll) btnSelectAll.textContent = 'Desmarcar Todos';
+            }
+
+            updateSelectionCounters();
+            renderAdminDisplay();
+        }
+
+        function updateSelectionCounters() {
+            const counter = document.getElementById('selected-count');
+            const deleteBtn = document.getElementById('btn-delete-selected');
+            const btnSelectAll = document.getElementById('btn-select-all');
+            const products = getStoredProducts();
+
+            const count = selectedProductIds.size;
+            if (counter) counter.textContent = count;
+
+            if (deleteBtn) {
+                deleteBtn.disabled = (count === 0);
+            }
+
+            if (btnSelectAll) {
+                if (products.length > 0 && count === products.length) {
+                    btnSelectAll.textContent = 'Desmarcar Todos';
+                } else {
+                    btnSelectAll.textContent = 'Selecionar Todos';
+                }
+            }
+        }
+
+        // ================= ACOES EM LOTE PARA ITENS SELECIONADOS =================
+        function batchToggleActive(status) {
+            if (selectedProductIds.size === 0) return;
+            const products = getStoredProducts();
+            products.forEach(p => {
+                if (selectedProductIds.has(p.id)) {
+                    p.active = Boolean(status);
+                }
+            });
+            saveStoredProducts(products);
+            renderAdminDisplay();
+            renderPublicCatalog();
+            renderPublicCollections();
+        }
+
+        function batchTogglePrice(status) {
+            if (selectedProductIds.size === 0) return;
+            const products = getStoredProducts();
+            products.forEach(p => {
+                if (selectedProductIds.has(p.id)) {
+                    p.showPrice = Boolean(status);
+                }
+            });
+            saveStoredProducts(products);
+            renderAdminDisplay();
+            renderPublicCatalog();
+        }
+
+        // ================= MODAL DE CONFIRMACAO DE EXCLUSAO =================
+        function openDeleteSingleModal(id) {
+            const desc = document.getElementById('confirm-modal-desc');
+            if (desc) desc.textContent = 'Deseja realmente excluir este produto do catálogo?';
+            pendingDeleteAction = () => {
+                let products = getStoredProducts();
+                products = products.filter(p => p.id !== id);
+                saveStoredProducts(products);
+                renderAdminDisplay();
+                renderPublicCatalog();
+                renderPublicCollections();
+            };
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function openDeleteSelectedModal() {
+            const count = selectedProductIds.size;
+            if (count === 0) return;
+
+            const desc = document.getElementById('confirm-modal-desc');
+            if (desc) {
+                desc.textContent = `Deseja realmente excluir os ${count} produto(s) selecionado(s)? Esta ação não poderá ser desfeita.`;
+            }
+
+            pendingDeleteAction = () => {
+                let products = getStoredProducts();
+                products = products.filter(p => !selectedProductIds.has(p.id));
+                saveStoredProducts(products);
+                selectedProductIds.clear();
+                toggleSelectionMode();
+                renderAdminDisplay();
+                renderPublicCatalog();
+                renderPublicCollections();
+            };
+
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.add('hidden');
+            pendingDeleteAction = null;
+        }
+
+        function executeConfirmedDeletion() {
+            if (typeof pendingDeleteAction === 'function') {
+                pendingDeleteAction();
+            }
+            closeConfirmModal();
+        }
+
+        // ================= ALTERNANCIA DE VISIBILIDADE DO PRODUTO =================
+        function toggleProductVisibility(id) {
+            const products = getStoredProducts();
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            prod.active = (prod.active === false) ? true : false;
+            saveStoredProducts(products);
+            renderAdminDisplay();
+            renderPublicCatalog();
+            renderPublicCollections();
+        }
+
+        // ================= RENDERIZADOR ADMIN (GRADE OU LISTA) =================
+        function renderAdminDisplay() {
+            const container = document.getElementById('admin-display-container');
+            const countElem = document.getElementById('admin-products-count');
+            if (!container) return;
+
+            const products = getStoredProducts();
+            if (countElem) countElem.textContent = products.length;
+
+            // Card Fixo de Cadastro (Ultimo item da grade/lista, no mesmo padrao exato dos produtos)
+            const addCardGridHtml = `
+                <div onclick="openProductModal()"
+                    class="border-2 border-dashed border-black/20 hover:border-black rounded-3xl p-3 sm:p-4 bg-white hover:bg-neutral-50 flex flex-col justify-between select-none shadow-sm cursor-pointer transition-all duration-300 group">
+
+                    <!-- Top Placeholder Header -->
+                    <div class="w-full flex justify-between items-center text-[8px] uppercase tracking-widest text-neutral-400 mb-1.5 pointer-events-none">
+                        <span class="font-mono text-neutral-400">+ NOVO</span>
+                        <span class="text-[8px] text-neutral-400">ADICIONAR</span>
+                    </div>
+
+                    <!-- Inner Image Area with Icon -->
+                    <div class="w-full h-24 sm:h-28 rounded-2xl bg-neutral-50 border border-neutral-100 p-2 flex items-center justify-center my-1 group-hover:bg-neutral-100 transition-colors pointer-events-none">
+                        <div class="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center bg-white group-hover:scale-110 transition-transform">
+                            <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Titulo e Subtitulo -->
+                    <div class="my-2 text-center pointer-events-none">
+                        <h4 class="text-[10px] sm:text-[11px] uppercase tracking-wider font-medium text-black line-clamp-1">
+                            Cadastrar Novo Item
+                        </h4>
+                        <div class="flex justify-center items-center gap-1.5 mt-0.5 text-[8px] uppercase tracking-wider text-neutral-400">
+                            <span>Clique para adicionar</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Placeholder matching border-t -->
+                    <div class="pt-2 border-t border-black/5 flex items-center justify-center">
+                        <span class="h-8 inline-flex items-center text-[8px] uppercase tracking-widest text-neutral-400 font-medium group-hover:text-black transition-colors">
+                            + Adicionar Produto
+                        </span>
+                    </div>
+
+                </div>
+            `;
+
+            const addCardListHtml = `
+                <div onclick="openProductModal()"
+                    class="border-2 border-dashed border-black/20 hover:border-black rounded-2xl p-3 sm:p-3.5 bg-white hover:bg-neutral-50 flex items-center justify-between gap-3 cursor-pointer transition-all duration-300 group shadow-sm select-none">
+                    
+                    <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 pointer-events-none">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-xl bg-neutral-50 border border-neutral-200 p-1 flex items-center justify-center group-hover:bg-neutral-100 transition-colors">
+                            <div class="w-7 h-7 rounded-full border border-black/15 flex items-center justify-center bg-white group-hover:scale-110 transition-transform">
+                                <svg class="w-4 h-4 text-neutral-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-xs uppercase tracking-wider font-medium text-black truncate">
+                                Cadastrar Novo Item
+                            </h4>
+                            <div class="text-[8px] sm:text-[9px] uppercase tracking-wider text-neutral-400 mt-0.5">
+                                Clique para adicionar um novo produto ao catálogo
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 flex-shrink-0 pr-1">
+                        <span class="text-[9px] uppercase tracking-widest text-neutral-500 group-hover:text-black font-medium transition-colors">
+                            + Adicionar
+                        </span>
+                    </div>
+
+                </div>
+            `;
+
+            if (adminViewMode === 'grid') {
+                // Modo Grade
+                const productsHtml = products.map((prod, index) => {
+                    const priceText = (prod.price && Number(prod.price) > 0)
+                        ? `R$ ${Number(prod.price).toFixed(2).replace('.', ',')}`
+                        : 'Sem preço';
+                    const isActive = prod.active !== false;
+                    const activeBadge = isActive
+                        ? '<span class="text-[8px] text-green-700 font-medium">Ativo</span>'
+                        : '<span class="text-[8px] text-amber-700 font-medium">Oculto</span>';
+                    const isSelected = selectedProductIds.has(prod.id);
+
+                    // Top header: checkbox se modo selecao ativo, ou numeracao + badge ativo/oculto + drag handle
+                    let topHeaderHtml = '';
+                    if (isSelectionMode) {
+                        topHeaderHtml = `
+                            <div class="w-full flex justify-between items-center mb-1.5">
+                                <label class="cursor-pointer flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                    <input type="checkbox" ${isSelected ? 'checked' : ''}
+                                        onchange="toggleProductSelection('${prod.id}', event)"
+                                        class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black">
+                                    <span class="text-[8px] uppercase tracking-wider font-mono text-neutral-400">#0${index + 1}</span>
+                                </label>
+                                <div>
+                                    ${activeBadge}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        topHeaderHtml = `
+                            <div class="w-full flex justify-between items-center text-[8px] uppercase tracking-widest text-neutral-400 mb-1.5 pointer-events-none">
+                                <span class="font-mono">#0${index + 1}</span>
+                                <div class="flex items-center gap-1">
+                                    ${activeBadge}
+                                    <svg class="w-3.5 h-3.5 text-neutral-300 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16" />
+                                    </svg>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    // Bottom actions: somente visiveis quando NAO esta em modo de selecao
+                    const bottomActionsHtml = isSelectionMode ? '' : `
+                        <div class="pt-2 border-t border-black/5 flex items-center justify-center gap-2">
+                            <!-- Botao Ocultar / Habilitar no Catalogo -->
+                            <button type="button" onclick="event.stopPropagation(); toggleProductVisibility('${prod.id}')"
+                                title="${isActive ? 'Ocultar item no catálogo oficial' : 'Habilitar item no catálogo oficial'}"
+                                class="w-8 h-8 rounded-full border ${isActive ? 'border-black/10 hover:border-black bg-neutral-50 hover:bg-black hover:text-white text-neutral-700' : 'border-amber-300 bg-amber-50 hover:bg-amber-600 hover:text-white text-amber-700'} flex items-center justify-center transition-all active:scale-90">
+                                ${isActive ? `
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                ` : `
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                                    </svg>
+                                `}
+                            </button>
+                            <!-- Botao Editar Produto -->
+                            <button type="button" onclick="event.stopPropagation(); editProduct('${prod.id}')" title="Editar Produto"
+                                class="w-8 h-8 rounded-full border border-black/10 hover:border-black bg-neutral-50 hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </button>
+                            <!-- Botao Excluir Produto (Monocromatico) -->
+                            <button type="button" onclick="event.stopPropagation(); openDeleteSingleModal('${prod.id}')" title="Excluir Produto"
+                                class="w-8 h-8 rounded-full border border-black/10 hover:border-black bg-neutral-50 hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+
+                    const cardBorderClass = isSelected
+                        ? 'border-black ring-2 ring-black bg-white'
+                        : (isActive
+                            ? 'border-black/15 bg-white hover:border-black/30'
+                            : 'border-dashed border-amber-300/80 bg-neutral-50/70 hover:border-amber-400');
+
+                    return `
+                    <div class="drag-item border ${cardBorderClass} rounded-3xl p-3 sm:p-4 flex flex-col justify-between select-none shadow-sm transition-all"
+                        ${isSelectionMode ? `onclick="toggleProductSelection('${prod.id}', event)"` : ''}
+                        draggable="${!isSelectionMode}"
+                        data-index="${index}"
+                        ondragstart="handleDragStart(event, ${index})"
+                        ondragenter="handleDragEnter(event)"
+                        ondragover="handleDragOver(event)"
+                        ondragleave="handleDragLeave(event)"
+                        ondrop="handleDrop(event, ${index})"
+                        ondragend="handleDragEnd(event)">
+
+                        ${topHeaderHtml}
+
+                        <!-- Imagem do Card -->
+                        <div class="w-full h-24 sm:h-28 rounded-2xl bg-neutral-50 border border-neutral-100 p-2 flex items-center justify-center my-1 pointer-events-none">
+                            <img src="${escapeHtml(prod.imageUrl)}" alt="${escapeHtml(prod.title)}"
+                                class="max-h-full max-w-full object-contain rounded-xl ${!isActive ? 'opacity-70 grayscale-[30%]' : ''}"
+                                onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                        </div>
+
+                        <!-- Titulo e SKU -->
+                        <div class="my-2 text-center pointer-events-none">
+                            <h4 class="text-[10px] sm:text-[11px] uppercase tracking-wider font-medium text-black line-clamp-1">
+                                ${escapeHtml(prod.title)}
+                            </h4>
+                            <div class="flex justify-center items-center gap-1.5 mt-0.5 text-[8px] uppercase tracking-wider text-neutral-400">
+                                <span>${prod.sku ? 'SKU ' + escapeHtml(prod.sku) : 'Sem SKU'}</span>
+                                <span>•</span>
+                                <span class="text-neutral-600">${priceText}</span>
+                            </div>
+                        </div>
+
+                        ${bottomActionsHtml}
+                    </div>
+                    `;
+                }).join('');
+
+                container.innerHTML = `
+                    <div id="reorder-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4">
+                        ${productsHtml}
+                        ${!isSelectionMode ? addCardGridHtml : ''}
+                    </div>
+                `;
+            } else {
+                // Modo Lista
+                const productsHtml = products.map((prod, index) => {
+                    const priceFormatted = (prod.price && Number(prod.price) > 0)
+                        ? `R$ ${Number(prod.price).toFixed(2).replace('.', ',')}`
+                        : 'Sem preço';
+                    const showStatus = prod.showPrice ? 'Preço Visível' : 'Preço Oculto';
+                    const skuText = prod.sku ? `SKU: ${prod.sku}` : 'Sem SKU';
+                    const isActive = prod.active !== false;
+                    const activeText = isActive
+                        ? '<span class="text-green-700 font-medium">Catálogo Ativo</span>'
+                        : '<span class="text-amber-700 font-medium">Catálogo Oculto</span>';
+                    const isSelected = selectedProductIds.has(prod.id);
+
+                    // Lado esquerdo: checkbox se modo selecao ativo, ou drag icon
+                    let leadingHtml = '';
+                    if (isSelectionMode) {
+                        leadingHtml = `
+                            <div class="flex items-center pl-1 pr-2" onclick="event.stopPropagation()">
+                                <input type="checkbox" ${isSelected ? 'checked' : ''}
+                                    onchange="toggleProductSelection('${prod.id}', event)"
+                                    class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black">
+                            </div>
+                        `;
+                    } else {
+                        leadingHtml = `
+                            <div class="flex items-center text-neutral-300 pl-1 pr-1 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16" />
+                                </svg>
+                            </div>
+                        `;
+                    }
+
+                    // Acoes do lado direito (somente quando NAO esta em modo selecao)
+                    const trailingHtml = isSelectionMode ? '' : `
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <!-- Botao Ocultar / Habilitar no Catalogo -->
+                            <button type="button" onclick="event.stopPropagation(); toggleProductVisibility('${prod.id}')"
+                                title="${isActive ? 'Ocultar item no catálogo oficial' : 'Habilitar item no catálogo oficial'}"
+                                class="w-8 h-8 rounded-full border ${isActive ? 'border-black/10 hover:border-black bg-white hover:bg-black hover:text-white text-neutral-700' : 'border-amber-300 bg-amber-50 hover:bg-amber-600 hover:text-white text-amber-700'} flex items-center justify-center transition-all active:scale-90">
+                                ${isActive ? `
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                ` : `
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                                    </svg>
+                                `}
+                            </button>
+                            <!-- Botao Editar Produto -->
+                            <button type="button" onclick="event.stopPropagation(); editProduct('${prod.id}')" title="Editar Produto"
+                                class="w-8 h-8 rounded-full border border-black/10 hover:border-black bg-white hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </button>
+                            <!-- Botao Excluir Produto (Monocromatico) -->
+                            <button type="button" onclick="event.stopPropagation(); openDeleteSingleModal('${prod.id}')" title="Excluir Produto"
+                                class="w-8 h-8 rounded-full border border-black/10 hover:border-black bg-white hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+
+                    return `
+                    <div class="drag-item flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-2xl border ${isSelected ? 'border-black ring-2 ring-black bg-neutral-100' : (isActive ? 'border-black/10 bg-neutral-50 hover:bg-white' : 'border-dashed border-amber-300/80 bg-amber-50/20')} hover:border-black/30 transition-all select-none"
+                        ${isSelectionMode ? `onclick="toggleProductSelection('${prod.id}', event)"` : ''}
+                        draggable="${!isSelectionMode}"
+                        data-index="${index}"
+                        ondragstart="handleDragStart(event, ${index})"
+                        ondragenter="handleDragEnter(event)"
+                        ondragover="handleDragOver(event)"
+                        ondragleave="handleDragLeave(event)"
+                        ondrop="handleDrop(event, ${index})"
+                        ondragend="handleDragEnd(event)">
+                        
+                        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                            ${leadingHtml}
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-xl bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden pointer-events-none">
+                                <img src="${escapeHtml(prod.imageUrl)}" alt="${escapeHtml(prod.title)}" class="max-h-full max-w-full object-contain rounded-lg ${!isActive ? 'opacity-70 grayscale-[30%]' : ''}"
+                                    onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                            </div>
+                            <div class="min-w-0 pointer-events-none">
+                                <h4 class="text-xs uppercase tracking-wider font-medium text-black truncate">
+                                    ${escapeHtml(prod.title)}
+                                </h4>
+                                <div class="flex flex-wrap items-center gap-2 mt-0.5 text-[8px] sm:text-[9px] uppercase tracking-wider text-neutral-400">
+                                    <span class="text-neutral-700 font-medium">${escapeHtml(skuText)}</span>
+                                    <span>•</span>
+                                    <span>${priceFormatted} (${showStatus})</span>
+                                    <span>•</span>
+                                    <span>${activeText}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${trailingHtml}
+                    </div>
+                    `;
+                }).join('');
+
+                container.innerHTML = `
+                    <div id="reorder-list" class="space-y-2.5">
+                        ${productsHtml}
+                        ${!isSelectionMode ? addCardListHtml : ''}
+                    </div>
+                `;
+            }
+        }
+
+        // ================= GESTAO E REORDENACAO DE COLECOES NO PAINEL ADMIN =================
+        let isCollectionSelectionMode = false;
+        let selectedCollectionIds = new Set();
+        let draggedCollectionIndex = null;
+
+        function toggleCollectionSelectionMode() {
+            isCollectionSelectionMode = !isCollectionSelectionMode;
+            selectedCollectionIds.clear();
+
+            const actionBar = document.getElementById('collection-selection-action-bar');
+            const toggleBtn = document.getElementById('btn-toggle-collection-selection');
+            const toggleLabel = document.getElementById('collection-selection-mode-label');
+
+            if (isCollectionSelectionMode) {
+                if (actionBar) actionBar.classList.remove('hidden');
+                if (toggleBtn) {
+                    toggleBtn.classList.add('bg-black', 'text-white', 'border-black');
+                    toggleBtn.classList.remove('text-neutral-700');
+                }
+                if (toggleLabel) toggleLabel.textContent = 'Sair da Seleção';
+            } else {
+                if (actionBar) actionBar.classList.add('hidden');
+                if (toggleBtn) {
+                    toggleBtn.classList.remove('bg-black', 'text-white', 'border-black');
+                    toggleBtn.classList.add('text-neutral-700');
+                }
+                if (toggleLabel) toggleLabel.textContent = 'Selecionar Coleções';
+            }
+
+            updateCollectionSelectionUI();
+            renderAdminCollections();
+        }
+
+        function toggleCollectionSelection(collectionId, event) {
+            if (event) event.stopPropagation();
+            if (!isCollectionSelectionMode) return;
+
+            if (selectedCollectionIds.has(collectionId)) {
+                selectedCollectionIds.delete(collectionId);
+            } else {
+                selectedCollectionIds.add(collectionId);
+            }
+
+            updateCollectionSelectionUI();
+            renderAdminCollections();
+        }
+
+        function toggleSelectAllCollections() {
+            const collections = getStoredCollections();
+            if (selectedCollectionIds.size === collections.length) {
+                selectedCollectionIds.clear();
+            } else {
+                collections.forEach(c => selectedCollectionIds.add(c.id));
+            }
+            updateCollectionSelectionUI();
+            renderAdminCollections();
+        }
+
+        function updateCollectionSelectionUI() {
+            const countElem = document.getElementById('collection-selected-count');
+            const selectAllBtn = document.getElementById('btn-select-all-collections');
+            const deleteBtn = document.getElementById('btn-delete-selected-collections');
+            const collections = getStoredCollections();
+
+            if (countElem) countElem.textContent = selectedCollectionIds.size;
+
+            if (selectAllBtn) {
+                if (collections.length > 0 && selectedCollectionIds.size === collections.length) {
+                    selectAllBtn.textContent = 'Desmarcar Todas';
+                } else {
+                    selectAllBtn.textContent = 'Selecionar Todas';
+                }
+            }
+
+            if (deleteBtn) {
+                deleteBtn.disabled = selectedCollectionIds.size === 0;
+            }
+        }
+
+        function batchToggleCollectionsActive(status) {
+            if (selectedCollectionIds.size === 0) return;
+            const collections = getStoredCollections();
+            collections.forEach(c => {
+                if (selectedCollectionIds.has(c.id)) {
+                    c.active = status;
+                }
+            });
+            saveStoredCollections(collections);
+            renderAdminCollections();
+            renderPublicCollections();
+        }
+
+        function openDeleteSelectedCollectionsModal() {
+            if (selectedCollectionIds.size === 0) return;
+            const count = selectedCollectionIds.size;
+            const desc = document.getElementById('confirm-modal-desc');
+            if (desc) desc.textContent = `Deseja realmente excluir as ${count} coleções selecionadas? Os produtos continuarão no catálogo.`;
+
+            pendingDeleteAction = () => {
+                let collections = getStoredCollections();
+                collections = collections.filter(c => !selectedCollectionIds.has(c.id));
+                saveStoredCollections(collections);
+                selectedCollectionIds.clear();
+                toggleCollectionSelectionMode();
+                renderAdminCollections();
+                renderPublicCollections();
+            };
+
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        // Drag and Drop de Colecoes
+        function handleCollectionDragStart(event, index) {
+            if (isCollectionSelectionMode) {
+                event.preventDefault();
+                return;
+            }
+            draggedCollectionIndex = index;
+            event.target.classList.add('dragging');
+            event.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleCollectionDragOver(event) {
+            if (isCollectionSelectionMode) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+        }
+
+        function handleCollectionDragEnter(event) {
+            if (isCollectionSelectionMode) return;
+            const item = event.target.closest('.collection-drag-item');
+            if (item) item.classList.add('drag-over');
+        }
+
+        function handleCollectionDragLeave(event) {
+            if (isCollectionSelectionMode) return;
+            const item = event.target.closest('.collection-drag-item');
+            if (item) item.classList.remove('drag-over');
+        }
+
+        function handleCollectionDrop(event, targetIndex) {
+            if (isCollectionSelectionMode) return;
+            event.preventDefault();
+            const item = event.target.closest('.collection-drag-item');
+            if (item) item.classList.remove('drag-over');
+
+            if (draggedCollectionIndex === null || draggedCollectionIndex === targetIndex) return;
+
+            const collections = getStoredCollections();
+            const [movedItem] = collections.splice(draggedCollectionIndex, 1);
+            collections.splice(targetIndex, 0, movedItem);
+
+            saveStoredCollections(collections);
+            renderAdminCollections();
+            renderPublicCollections();
+        }
+
+        function handleCollectionDragEnd(event) {
+            const items = document.querySelectorAll('.collection-drag-item');
+            items.forEach(el => {
+                el.classList.remove('dragging');
+                el.classList.remove('drag-over');
+            });
+            draggedCollectionIndex = null;
+        }
+
+        // Ordenacao de Colecoes por Criterio
+        function sortCollectionsBy(criteria) {
+            const collections = getStoredCollections();
+
+            if (criteria === 'name') {
+                collections.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'pt-BR'));
+            } else if (criteria === 'count') {
+                collections.sort((a, b) => (b.productIds || []).length - (a.productIds || []).length);
+            } else if (criteria === 'date') {
+                collections.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+            }
+
+            saveStoredCollections(collections);
+            renderAdminCollections();
+            renderPublicCollections();
+        }
+
+        // Renderizacao dos Cards de Colecao no Admin
+        function renderAdminCollections() {
+            const container = document.getElementById('admin-collections-container');
+            const countElem = document.getElementById('admin-collections-count');
+            if (!container) return;
+
+            const collections = getStoredCollections();
+            const allProducts = getStoredProducts();
+            if (countElem) countElem.textContent = collections.length;
+
+            const addCardHtml = `
+                <div onclick="openCollectionModal()"
+                    class="border-2 border-dashed border-black/20 hover:border-black rounded-3xl p-6 bg-white hover:bg-neutral-50 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 group shadow-sm min-h-[300px]">
+                    <div class="w-12 h-12 rounded-full border border-black/15 flex items-center justify-center bg-white group-hover:scale-110 transition-transform mb-3">
+                        <svg class="w-6 h-6 text-neutral-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xs uppercase tracking-[0.15em] font-medium text-black">
+                        Cadastrar Nova Coleção
+                    </h4>
+                    <p class="text-[9px] uppercase tracking-wider text-neutral-400 mt-1">
+                        Agrupe produtos e gere capa em mosaico
+                    </p>
+                </div>
+            `;
+
+            const collectionsHtml = collections.map((col, index) => {
+                const isActive = col.active !== false;
+                const colProducts = (col.productIds || [])
+                    .map(pid => allProducts.find(p => p.id === pid))
+                    .filter(Boolean);
+                const totalCount = colProducts.length;
+                const isSelected = selectedCollectionIds.has(col.id);
+
+                const itemNumber = '#' + String(index + 1).padStart(2, '0');
+                const statusBadge = isActive
+                    ? '<span class="text-[8px] text-green-700 font-medium tracking-wider uppercase">Ativo</span>'
+                    : '<span class="text-[8px] text-amber-700 font-medium tracking-wider uppercase">Oculto</span>';
+
+                // Header do topo do card (checkbox ou drag/numero)
+                let topHeaderHtml = '';
+                if (isCollectionSelectionMode) {
+                    topHeaderHtml = `
+                        <div class="flex items-center justify-between pb-2 border-b border-black/5" onclick="event.stopPropagation()">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" ${isSelected ? 'checked' : ''}
+                                    onchange="toggleCollectionSelection('${col.id}', event)"
+                                    class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black">
+                                <span class="text-[9px] uppercase tracking-wider font-mono text-neutral-500">${itemNumber}</span>
+                            </label>
+                            ${statusBadge}
+                        </div>
+                    `;
+                } else {
+                    topHeaderHtml = `
+                        <div class="flex items-center justify-between pb-2 border-b border-black/5 pointer-events-none">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[9px] uppercase tracking-wider font-mono text-neutral-400">${itemNumber}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${statusBadge}
+                                <svg class="w-3.5 h-3.5 text-neutral-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16" />
+                                </svg>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Gerar mosaico de imagens dinamico idêntico ao do cliente
+                const mosaicHtml = generateCollectionMosaicHtml(colProducts, col.selectedCoverIndex);
+
+                // Botoes de Acao do Rodapé
+                const bottomActionsHtml = isCollectionSelectionMode ? '' : `
+                    <div class="pt-3 border-t border-black/5 flex items-center justify-between mt-2">
+                        <span class="text-[8px] uppercase tracking-widest text-neutral-400 font-mono">
+                            AÇÕES
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <!-- Alternar Visibilidade -->
+                            <button type="button" onclick="event.stopPropagation(); toggleCollectionVisibility('${col.id}')"
+                                title="${isActive ? 'Ocultar coleção no catálogo' : 'Habilitar coleção no catálogo'}"
+                                class="w-8 h-8 rounded-full border ${isActive ? 'border-black/10 hover:border-black bg-neutral-50 hover:bg-black hover:text-white text-neutral-700' : 'border-amber-300 bg-amber-50 hover:bg-amber-600 hover:text-white text-amber-700'} flex items-center justify-center transition-all active:scale-90">
+                                ${isActive ? `
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                ` : `
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                                    </svg>
+                                `}
+                            </button>
+                            <!-- Editar Colecao -->
+                            <button type="button" onclick="event.stopPropagation(); editCollection('${col.id}')" title="Editar Coleção"
+                                class="w-8 h-8 rounded-full border border-black/10 hover:border-black bg-neutral-50 hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </button>
+                            <!-- Excluir Colecao -->
+                            <button type="button" onclick="event.stopPropagation(); openDeleteCollectionModal('${col.id}')" title="Excluir Coleção"
+                                class="w-8 h-8 rounded-full border border-black/10 hover:border-black bg-neutral-50 hover:bg-black hover:text-white text-neutral-700 flex items-center justify-center transition-all active:scale-90">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const cardBorderClass = isSelected
+                    ? 'border-black ring-2 ring-black bg-white'
+                    : (isActive
+                        ? 'border-black/15 bg-white hover:border-black/30'
+                        : 'border-dashed border-amber-300/80 bg-neutral-50/70 hover:border-amber-400');
+
+                return `
+                <div class="collection-drag-item border ${cardBorderClass} rounded-3xl p-4 sm:p-5 flex flex-col justify-between select-none shadow-sm transition-all"
+                    ${isCollectionSelectionMode ? `onclick="toggleCollectionSelection('${col.id}', event)"` : ''}
+                    draggable="${!isCollectionSelectionMode}"
+                    data-index="${index}"
+                    ondragstart="handleCollectionDragStart(event, ${index})"
+                    ondragenter="handleCollectionDragEnter(event)"
+                    ondragover="handleCollectionDragOver(event)"
+                    ondragleave="handleCollectionDragLeave(event)"
+                    ondrop="handleCollectionDrop(event, ${index})"
+                    ondragend="handleCollectionDragEnd(event)">
+                    
+                    ${topHeaderHtml}
+
+                    <!-- Titulo, Subtitulo e Contagem -->
+                    <div class="flex items-start justify-between gap-2 pt-2.5 pointer-events-none">
+                        <div class="min-w-0">
+                            <h3 class="font-serif text-sm sm:text-base tracking-[0.15em] font-medium uppercase text-black truncate">
+                                ${escapeHtml(col.title)}
+                            </h3>
+                            <p class="text-[9px] uppercase tracking-[0.18em] text-neutral-400 mt-0.5 truncate font-light">
+                                ${escapeHtml(col.subtitle || 'Coleção Exclusiva')}
+                            </p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-neutral-100 text-[8px] uppercase tracking-widest text-neutral-600 font-medium whitespace-nowrap flex-shrink-0">
+                            ${totalCount} ${totalCount === 1 ? 'item' : 'itens'}
+                        </span>
+                    </div>
+
+                    <!-- Mosaico 2x2 Identico ao do Cliente -->
+                    <div class="pointer-events-none">
+                        ${mosaicHtml}
+                    </div>
+
+                    ${bottomActionsHtml}
+                </div>
+                `;
+            }).join('');
+
+            container.innerHTML = collectionsHtml + (!isCollectionSelectionMode ? addCardHtml : '');
+        }
+
+        // ================= MODAL DE COLECAO: ESTADO E CONTROLES =================
+        let modalCollectionProductIds = [];
+        let modalSelectedCoverIndex = null; // null = todas as fotos em mosaico | 0, 1 ou 2 = capa única focada
+
+        function toggleSelectCoverSlot(index) {
+            if (modalSelectedCoverIndex === index) {
+                modalSelectedCoverIndex = null;
+            } else {
+                modalSelectedCoverIndex = index;
+            }
+            renderCollectionModalProductManager();
+            renderCollectionModalCoverPreview();
+        }
+
+        function openCollectionModal() {
+            resetCollectionForm();
+            modalCollectionProductIds = [];
+            modalSelectedCoverIndex = null;
+            const modal = document.getElementById('collection-modal');
+            const title = document.getElementById('collection-modal-title');
+            if (title) title.textContent = 'Cadastrar Nova Coleção';
+            renderCollectionModalProductManager();
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeCollectionModal() {
+            const modal = document.getElementById('collection-modal');
+            if (modal) modal.classList.add('hidden');
+            resetCollectionForm();
+        }
+
+        function resetCollectionForm() {
+            const form = document.getElementById('collection-form');
+            if (form) form.reset();
+            const idInput = document.getElementById('collection-id');
+            const activeInput = document.getElementById('collection-active');
+            if (idInput) idInput.value = '';
+            if (activeInput) activeInput.checked = true;
+            modalCollectionProductIds = [];
+            modalSelectedCoverIndex = null;
+        }
+
+        function renderCollectionModalProductManager() {
+            const container = document.getElementById('collection-products-manager');
+            if (!container) return;
+
+            const allProducts = getStoredProducts();
+            if (allProducts.length === 0) {
+                container.innerHTML = '<p class="text-[9px] text-neutral-400 text-center py-3">Nenhum produto cadastrado no catálogo</p>';
+                renderCollectionModalCoverPreview();
+                return;
+            }
+
+            // Separar em: selecionados (na ordem definida) e disponiveis (nao selecionados)
+            const selectedProducts = modalCollectionProductIds
+                .map(id => allProducts.find(p => p.id === id))
+                .filter(Boolean);
+
+            const unselectedProducts = allProducts.filter(p => !modalCollectionProductIds.includes(p.id));
+
+            let html = '';
+
+            // 1. Bloco de Produtos Selecionados e Ordenados
+            if (selectedProducts.length > 0) {
+                html += `
+                    <div class="mb-2">
+                        <span class="text-[8px] uppercase tracking-widest text-neutral-400 font-mono block mb-1.5">
+                            PRODUTOS SELECIONADOS NA COLEÇÃO (${selectedProducts.length})
+                        </span>
+                        <div class="space-y-1.5">
+                `;
+
+                selectedProducts.forEach((p, idx) => {
+                    let coverBadge = '';
+                    if (idx <= 2) {
+                        const isSelected = (modalSelectedCoverIndex === idx);
+                        const hasAnySelected = (modalSelectedCoverIndex !== null);
+
+                        let badgeClasses = '';
+                        let badgeIcon = '';
+                        if (isSelected) {
+                            badgeClasses = 'bg-black text-white ring-2 ring-black font-semibold shadow-xs';
+                            badgeIcon = '<svg class="w-2.5 h-2.5 inline mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>';
+                        } else if (hasAnySelected) {
+                            badgeClasses = 'border-2 border-black bg-white text-black hover:bg-neutral-100';
+                        } else {
+                            badgeClasses = 'bg-black text-white hover:opacity-80';
+                        }
+
+                        coverBadge = `
+                            <button type="button" onclick="toggleSelectCoverSlot(${idx})"
+                                title="${isSelected ? 'Capa selecionada (Clique para desmarcar e voltar ao normal)' : 'Clique para selecionar somente esta imagem como capa'}"
+                                class="px-2 py-0.5 rounded text-[7px] uppercase tracking-wider font-mono cursor-pointer transition-all active:scale-95 flex items-center ${badgeClasses}">
+                                ${badgeIcon}Capa ${idx + 1}
+                            </button>
+                        `;
+                    } else {
+                        coverBadge = `<span class="px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-700 text-[7px] uppercase tracking-wider font-mono">Item ${idx + 1}</span>`;
+                    }
+
+                    const isFirst = idx === 0;
+                    const isLast = idx === selectedProducts.length - 1;
+
+                    html += `
+                    <div class="flex items-center justify-between p-2 rounded-xl bg-white border border-neutral-300 shadow-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <input type="checkbox" checked
+                                onchange="toggleCollectionProductItem('${p.id}', false)"
+                                class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black cursor-pointer">
+                            <img src="${escapeHtml(p.imageUrl)}" class="w-7 h-7 object-contain rounded bg-neutral-50 p-0.5" onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                            <div class="min-w-0">
+                                <p class="text-[9px] uppercase tracking-wider font-medium text-black truncate">${escapeHtml(p.title)}</p>
+                                <span class="text-[7px] text-neutral-400 font-mono">${p.sku ? 'SKU ' + escapeHtml(p.sku) : 'Sem SKU'}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            ${coverBadge}
+                            <!-- Botao Mover para Cima -->
+                            <button type="button" onclick="moveCollectionProductUp(${idx})"
+                                ${isFirst ? 'disabled' : ''}
+                                title="Mover para cima"
+                                class="w-6 h-6 rounded-md border border-neutral-200 ${isFirst ? 'opacity-30 cursor-not-allowed' : 'hover:bg-black hover:text-white hover:border-black active:scale-95'} flex items-center justify-center text-neutral-600 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+                                </svg>
+                            </button>
+                            <!-- Botao Mover para Baixo -->
+                            <button type="button" onclick="moveCollectionProductDown(${idx})"
+                                ${isLast ? 'disabled' : ''}
+                                title="Mover para baixo"
+                                class="w-6 h-6 rounded-md border border-neutral-200 ${isLast ? 'opacity-30 cursor-not-allowed' : 'hover:bg-black hover:text-white hover:border-black active:scale-95'} flex items-center justify-center text-neutral-600 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Bloco de Produtos Disponíveis (Não Selecionados)
+            if (unselectedProducts.length > 0) {
+                html += `
+                    <div class="pt-2">
+                        <span class="text-[8px] uppercase tracking-widest text-neutral-400 font-mono block mb-1.5">
+                            OUTROS PRODUTOS DISPONÍVEIS (${unselectedProducts.length})
+                        </span>
+                        <div class="space-y-1.5">
+                `;
+
+                unselectedProducts.forEach(p => {
+                    html += `
+                    <label class="flex items-center justify-between p-2 rounded-xl bg-white/70 border border-neutral-200 hover:border-black/40 cursor-pointer transition-colors">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <input type="checkbox"
+                                onchange="toggleCollectionProductItem('${p.id}', true)"
+                                class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black">
+                            <img src="${escapeHtml(p.imageUrl)}" class="w-7 h-7 object-contain rounded bg-neutral-50 p-0.5" onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                            <div class="min-w-0">
+                                <p class="text-[9px] uppercase tracking-wider font-medium text-neutral-700 truncate">${escapeHtml(p.title)}</p>
+                                <span class="text-[7px] text-neutral-400 font-mono">${p.sku ? 'SKU ' + escapeHtml(p.sku) : 'Sem SKU'}</span>
+                            </div>
+                        </div>
+                        <span class="text-[8px] uppercase tracking-wider text-neutral-400 font-medium">+ Adicionar</span>
+                    </label>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            renderCollectionModalCoverPreview();
+        }
+
+        function toggleCollectionProductItem(productId, isChecked) {
+            if (isChecked) {
+                if (!modalCollectionProductIds.includes(productId)) {
+                    modalCollectionProductIds.push(productId);
+                }
+            } else {
+                modalCollectionProductIds = modalCollectionProductIds.filter(id => id !== productId);
+            }
+            if (modalSelectedCoverIndex !== null && modalSelectedCoverIndex >= modalCollectionProductIds.length) {
+                modalSelectedCoverIndex = null;
+            }
+            renderCollectionModalProductManager();
+        }
+
+        function moveCollectionProductUp(index) {
+            if (index <= 0 || index >= modalCollectionProductIds.length) return;
+            const temp = modalCollectionProductIds[index];
+            modalCollectionProductIds[index] = modalCollectionProductIds[index - 1];
+            modalCollectionProductIds[index - 1] = temp;
+            renderCollectionModalProductManager();
+        }
+
+        function moveCollectionProductDown(index) {
+            if (index < 0 || index >= modalCollectionProductIds.length - 1) return;
+            const temp = modalCollectionProductIds[index];
+            modalCollectionProductIds[index] = modalCollectionProductIds[index + 1];
+            modalCollectionProductIds[index + 1] = temp;
+            renderCollectionModalProductManager();
+        }
+
+        function renderCollectionModalCoverPreview() {
+            const previewContainer = document.getElementById('collection-modal-cover-preview');
+            if (!previewContainer) return;
+
+            const allProducts = getStoredProducts();
+            const selectedProds = modalCollectionProductIds
+                .map(id => allProducts.find(p => p.id === id))
+                .filter(Boolean);
+
+            const total = selectedProds.length;
+
+            if (total === 0) {
+                previewContainer.innerHTML = `
+                    <div class="text-center py-2">
+                        <p class="text-[9px] uppercase tracking-wider text-neutral-400">Nenhum produto selecionado para a capa</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Se uma capa única foi selecionada (Capa 1, Capa 2 ou Capa 3)
+            if (modalSelectedCoverIndex !== null && selectedProds[modalSelectedCoverIndex]) {
+                const slots = [0, 1, 2, 3];
+                previewContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-1.5 w-36">
+                        ${slots.map(i => {
+                            if (i === modalSelectedCoverIndex) {
+                                return `
+                                    <div onclick="toggleSelectCoverSlot(${i})" title="Capa selecionada (Clique para desmarcar)"
+                                        class="cursor-pointer rounded-lg bg-white border-2 border-black p-1 flex items-center justify-center overflow-hidden aspect-square ring-2 ring-black/20 transition-all hover:scale-105 shadow-sm">
+                                        <img src="${escapeHtml(selectedProds[i].imageUrl)}" class="max-h-full max-w-full object-contain rounded" onerror="this.src='https://lojaybera.fbitsstatic.net/img/p/kit-mascaras-liso-perfeito-ybera-fashion-gold-151550/338191-1.jpg?w=420&h=420'">
+                                    </div>
+                                `;
+                            } else if (i < 3 && selectedProds[i]) {
+                                return `
+                                    <div onclick="toggleSelectCoverSlot(${i})" title="Clique para focar Capa ${i + 1}"
+                                        class="cursor-pointer rounded-lg bg-white border-2 border-black aspect-square flex items-center justify-center transition-all hover:bg-neutral-100">
+                                    </div>
+                                `;
+                            } else {
+                                return `
+                                    <div class="rounded-lg bg-white border-2 border-black aspect-square"></div>
+                                `;
+                            }
+                        }).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            if (total === 1) {
+                previewContainer.innerHTML = `
+                    <div onclick="toggleSelectCoverSlot(0)" title="Clique para focar Capa 1" class="cursor-pointer w-24 h-24 rounded-xl bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden hover:scale-105 transition-transform">
+                        <img src="${escapeHtml(selectedProds[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg">
+                    </div>
+                `;
+                return;
+            }
+
+            if (total === 2) {
+                previewContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-1.5 w-40">
+                        <div onclick="toggleSelectCoverSlot(0)" title="Clique para focar Capa 1" class="cursor-pointer w-18 h-18 rounded-xl bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg">
+                        </div>
+                        <div onclick="toggleSelectCoverSlot(1)" title="Clique para focar Capa 2" class="cursor-pointer w-18 h-18 rounded-xl bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded-lg">
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (total === 3) {
+                previewContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-1.5 w-36">
+                        <div onclick="toggleSelectCoverSlot(0)" title="Clique para focar Capa 1" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                        </div>
+                        <div onclick="toggleSelectCoverSlot(1)" title="Clique para focar Capa 2" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                        </div>
+                        <div onclick="toggleSelectCoverSlot(2)" title="Clique para focar Capa 3" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[2].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                        </div>
+                        <div class="rounded-lg bg-neutral-100/60 border border-dashed border-neutral-300 aspect-square flex items-center justify-center">
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (total === 4) {
+                previewContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-1.5 w-36">
+                        <div onclick="toggleSelectCoverSlot(0)" title="Clique para focar Capa 1" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                        </div>
+                        <div onclick="toggleSelectCoverSlot(1)" title="Clique para focar Capa 2" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                        </div>
+                        <div onclick="toggleSelectCoverSlot(2)" title="Clique para focar Capa 3" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                            <img src="${escapeHtml(selectedProds[2].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                        </div>
+                        <div class="rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square">
+                            <img src="${escapeHtml(selectedProds[3].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // total >= 5
+            const remaining = total - 3;
+            const itemsLabel = remaining === 1 ? 'item' : 'itens';
+            previewContainer.innerHTML = `
+                <div class="grid grid-cols-2 gap-1.5 w-36">
+                    <div onclick="toggleSelectCoverSlot(0)" title="Clique para focar Capa 1" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                        <img src="${escapeHtml(selectedProds[0].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                    </div>
+                    <div onclick="toggleSelectCoverSlot(1)" title="Clique para focar Capa 2" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                        <img src="${escapeHtml(selectedProds[1].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                    </div>
+                    <div onclick="toggleSelectCoverSlot(2)" title="Clique para focar Capa 3" class="cursor-pointer rounded-lg bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden aspect-square hover:scale-105 transition-transform">
+                        <img src="${escapeHtml(selectedProds[2].imageUrl)}" class="max-h-full max-w-full object-contain rounded">
+                    </div>
+                    <div class="rounded-lg bg-neutral-200/80 border border-neutral-300 aspect-square flex flex-col items-center justify-center text-center p-1">
+                        <span class="font-serif text-xs font-semibold text-black">+ ${remaining}</span>
+                        <span class="text-[6px] uppercase tracking-wider text-neutral-600 font-medium">${itemsLabel}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleSaveCollection(event) {
+            event.preventDefault();
+            const idInput = document.getElementById('collection-id');
+            const titleInput = document.getElementById('collection-title');
+            const subtitleInput = document.getElementById('collection-subtitle');
+            const activeInput = document.getElementById('collection-active');
+
+            const collections = getStoredCollections();
+            const existingId = idInput ? idInput.value : '';
+
+            const collectionData = {
+                id: existingId || ('col-' + Date.now()),
+                title: titleInput ? titleInput.value.trim().toUpperCase() : 'COLEÇÃO',
+                subtitle: subtitleInput ? subtitleInput.value.trim() : '',
+                productIds: [...modalCollectionProductIds],
+                selectedCoverIndex: modalSelectedCoverIndex,
+                active: activeInput ? activeInput.checked : true,
+                updatedAt: Date.now()
+            };
+
+            if (existingId) {
+                const idx = collections.findIndex(c => c.id === existingId);
+                if (idx !== -1) {
+                    collections[idx] = collectionData;
+                }
+            } else {
+                collections.unshift(collectionData);
+            }
+
+            saveStoredCollections(collections);
+            closeCollectionModal();
+            renderAdminCollections();
+            renderPublicCollections();
+        }
+
+        function editCollection(id) {
+            const collections = getStoredCollections();
+            const col = collections.find(c => c.id === id);
+            if (!col) return;
+
+            const idInput = document.getElementById('collection-id');
+            const titleInput = document.getElementById('collection-title');
+            const subtitleInput = document.getElementById('collection-subtitle');
+            const activeInput = document.getElementById('collection-active');
+            const modalTitle = document.getElementById('collection-modal-title');
+            const modal = document.getElementById('collection-modal');
+
+            if (idInput) idInput.value = col.id;
+            if (titleInput) titleInput.value = col.title;
+            if (subtitleInput) subtitleInput.value = col.subtitle || '';
+            if (activeInput) activeInput.checked = col.active !== false;
+
+            modalCollectionProductIds = [...(col.productIds || [])];
+            modalSelectedCoverIndex = (col.selectedCoverIndex !== undefined) ? col.selectedCoverIndex : null;
+            renderCollectionModalProductManager();
+
+            if (modalTitle) modalTitle.textContent = 'Editar Coleção';
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function toggleCollectionVisibility(id) {
+            const collections = getStoredCollections();
+            const col = collections.find(c => c.id === id);
+            if (!col) return;
+            col.active = (col.active === false) ? true : false;
+            saveStoredCollections(collections);
+            renderAdminCollections();
+            renderPublicCollections();
+        }
+
+        function openDeleteCollectionModal(id) {
+            const desc = document.getElementById('confirm-modal-desc');
+            if (desc) desc.textContent = 'Deseja realmente excluir esta coleção? Os produtos vinculados continuarão no catálogo.';
+            pendingDeleteAction = () => {
+                let collections = getStoredCollections();
+                collections = collections.filter(c => c.id !== id);
+                saveStoredCollections(collections);
+                renderAdminCollections();
+                renderPublicCollections();
+            };
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        // ================= MODAL OVERLAY: ABRIR / FECHAR =================
+        function openProductModal() {
+            resetProductForm();
+            const modal = document.getElementById('product-modal');
+            const title = document.getElementById('modal-form-title');
+            if (title) title.textContent = 'Cadastrar Novo Item';
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            if (modal) modal.classList.add('hidden');
+            resetProductForm();
+        }
+
+        // ================= BUSCA E CONTROLE DE METADADOS / IMAGEM =================
+        let metadataTimer = null;
+        function debounceFetchMetadata(url) {
+            clearTimeout(metadataTimer);
+            if (!url || !url.startsWith('http')) return;
+            metadataTimer = setTimeout(() => {
+                fetchProductMetadata(url);
+            }, 500);
+        }
+
+        function triggerManualMetadataFetch() {
+            const urlInput = document.getElementById('product-url');
+            if (!urlInput || !urlInput.value.trim()) return;
+            fetchProductMetadata(urlInput.value.trim());
+        }
+
+        function clearUrlField() {
+            const urlInput = document.getElementById('product-url');
+            if (urlInput) urlInput.value = '';
+        }
+
+        function triggerManualImageLoad() {
+            const imageInput = document.getElementById('product-image-url');
+            if (!imageInput || !imageInput.value.trim()) return;
+            updateImagePreview(imageInput.value.trim());
+        }
+
+        function clearImageField() {
+            const imageInput = document.getElementById('product-image-url');
+            if (imageInput) imageInput.value = '';
+            updateImagePreview('');
+        }
+
+        async function fetchProductMetadata(url) {
+            const loader = document.getElementById('metadata-loader');
+            if (loader) loader.classList.remove('hidden');
+
+            const titleInput = document.getElementById('product-title');
+            const imageInput = document.getElementById('product-image-url');
+            const priceInput = document.getElementById('product-price');
+            const skuInput = document.getElementById('product-sku');
+
+            // 1. Inferencia direta por padrao de URL Ybera
+            try {
+                const urlObj = new URL(url);
+                const pathParts = urlObj.pathname.split('/').filter(Boolean);
+                const lastPart = pathParts[pathParts.length - 1] || '';
+
+                const skuMatch = lastPart.match(/(\d{5,8})/);
+                if (skuMatch && (!skuInput.value || skuInput.value.length === 0)) {
+                    skuInput.value = skuMatch[1];
+                }
+
+                if (!titleInput.value) {
+                    let inferredTitle = lastPart
+                        .replace(/-\d+$/, '')
+                        .replace(/-/g, ' ')
+                        .replace(/\b(fashion gold|ybera)\b/gi, '')
+                        .trim();
+                    if (inferredTitle) {
+                        titleInput.value = inferredTitle.toUpperCase();
+                    }
+                }
+            } catch (e) {
+                console.warn('Inferencia de URL simplificada:', e);
+            }
+
+            // 2. Extracao remota via Microlink OpenGraph API
+            try {
+                const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(url)}`;
+                const response = await fetch(apiUrl);
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.status === 'success' && result.data) {
+                        const data = result.data;
+
+                        if (data.title && (!titleInput.value || titleInput.value.length < 3)) {
+                            let cleanTitle = data.title.replace(/\|.*$/g, '').replace(/- Ybera.*$/gi, '').trim();
+                            titleInput.value = cleanTitle.toUpperCase();
+                        }
+
+                        if (data.image && data.image.url && !imageInput.value) {
+                            imageInput.value = data.image.url;
+                            updateImagePreview(data.image.url);
+                        }
+
+                        if (data.price && (!priceInput.value || Number(priceInput.value) === 0)) {
+                            priceInput.value = data.price;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Consulta de metadados remotos nao disponivel no momento:', err);
+            } finally {
+                if (loader) loader.classList.add('hidden');
+            }
+        }
+
+        function updateImagePreview(url) {
+            const preview = document.getElementById('image-preview');
+            const placeholder = document.getElementById('image-placeholder');
+            const spinner = document.getElementById('image-loading-spinner');
+            if (!preview || !placeholder || !spinner) return;
+
+            if (url && url.trim().length > 0) {
+                // Mostrar spinner e ocultar imagem/placeholder durante o carregamento
+                preview.classList.add('hidden');
+                placeholder.classList.add('hidden');
+                spinner.classList.remove('hidden');
+
+                const imgLoader = new Image();
+                imgLoader.onload = function () {
+                    spinner.classList.add('hidden');
+                    preview.src = url;
+                    preview.classList.remove('hidden');
+                };
+                imgLoader.onerror = function () {
+                    spinner.classList.add('hidden');
+                    preview.src = url; // Fallback
+                    preview.classList.remove('hidden');
+                };
+                imgLoader.src = url;
+            } else {
+                spinner.classList.add('hidden');
+                preview.src = '';
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            const statusNotice = document.getElementById('upload-status');
+            const imageInput = document.getElementById('product-image-url');
+
+            if (!file) return;
+
+            if (statusNotice) statusNotice.textContent = 'Carregando...';
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const base64Url = e.target.result;
+                if (imageInput) imageInput.value = base64Url;
+                updateImagePreview(base64Url);
+                if (statusNotice) statusNotice.textContent = 'Imagem carregada';
+            };
+            reader.onerror = function () {
+                if (statusNotice) statusNotice.textContent = 'Erro no upload';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleSaveProduct(event) {
+            event.preventDefault();
+            const idInput = document.getElementById('product-id');
+            const urlInput = document.getElementById('product-url');
+            const titleInput = document.getElementById('product-title');
+            const imageInput = document.getElementById('product-image-url');
+            const priceInput = document.getElementById('product-price');
+            const showPriceInput = document.getElementById('product-show-price');
+            const activeInput = document.getElementById('product-active');
+            const skuInput = document.getElementById('product-sku');
+
+            const products = getStoredProducts();
+            const existingId = idInput ? idInput.value : '';
+
+            const productData = {
+                id: existingId || ('prod-' + Date.now()),
+                url: urlInput.value.trim(),
+                title: titleInput.value.trim().toUpperCase(),
+                imageUrl: imageInput.value.trim(),
+                price: parseFloat(priceInput.value) || 0,
+                showPrice: showPriceInput ? showPriceInput.checked : false,
+                active: activeInput ? activeInput.checked : true,
+                sku: skuInput ? skuInput.value.trim() : '',
+                updatedAt: Date.now()
+            };
+
+            if (existingId) {
+                const idx = products.findIndex(p => p.id === existingId);
+                if (idx !== -1) {
+                    products[idx] = productData;
+                }
+            } else {
+                products.unshift(productData);
+            }
+
+            saveStoredProducts(products);
+            closeProductModal();
+            renderAdminDisplay();
+            renderPublicCatalog();
+        }
+
+        function editProduct(id) {
+            const products = getStoredProducts();
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+
+            const idInput = document.getElementById('product-id');
+            const urlInput = document.getElementById('product-url');
+            const titleInput = document.getElementById('product-title');
+            const imageInput = document.getElementById('product-image-url');
+            const priceInput = document.getElementById('product-price');
+            const showPriceInput = document.getElementById('product-show-price');
+            const activeInput = document.getElementById('product-active');
+            const skuInput = document.getElementById('product-sku');
+            const modalTitle = document.getElementById('modal-form-title');
+            const modal = document.getElementById('product-modal');
+
+            if (idInput) idInput.value = prod.id;
+            if (urlInput) urlInput.value = prod.url;
+            if (titleInput) titleInput.value = prod.title;
+            if (imageInput) imageInput.value = prod.imageUrl;
+            if (priceInput) priceInput.value = prod.price || '';
+            if (showPriceInput) showPriceInput.checked = Boolean(prod.showPrice);
+            if (activeInput) activeInput.checked = prod.active !== false;
+            if (skuInput) skuInput.value = prod.sku || '';
+
+            updateImagePreview(prod.imageUrl);
+
+            if (modalTitle) modalTitle.textContent = 'Editar Item';
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function resetProductForm() {
+            const form = document.getElementById('product-form');
+            if (form) form.reset();
+
+            const idInput = document.getElementById('product-id');
+            const activeInput = document.getElementById('product-active');
+            const modalTitle = document.getElementById('modal-form-title');
+            const uploadStatus = document.getElementById('upload-status');
+
+            if (idInput) idInput.value = '';
+            if (activeInput) activeInput.checked = true;
+            if (modalTitle) modalTitle.textContent = 'Cadastrar Novo Item';
+            if (uploadStatus) uploadStatus.textContent = '';
+
+            updateImagePreview('');
+        }
+
+        // ================= REORDENACAO ARRASTAR E SOLTAR =================
+        let draggedItemIndex = null;
+
+        function handleDragStart(event, index) {
+            if (isSelectionMode) {
+                event.preventDefault();
+                return;
+            }
+            draggedItemIndex = index;
+            event.target.classList.add('dragging');
+            event.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(event) {
+            if (isSelectionMode) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+        }
+
+        function handleDragEnter(event) {
+            if (isSelectionMode) return;
+            const item = event.target.closest('.drag-item');
+            if (item) item.classList.add('drag-over');
+        }
+
+        function handleDragLeave(event) {
+            if (isSelectionMode) return;
+            const item = event.target.closest('.drag-item');
+            if (item) item.classList.remove('drag-over');
+        }
+
+        function handleDrop(event, targetIndex) {
+            if (isSelectionMode) return;
+            event.preventDefault();
+            const item = event.target.closest('.drag-item');
+            if (item) item.classList.remove('drag-over');
+
+            if (draggedItemIndex === null || draggedItemIndex === targetIndex) return;
+
+            const products = getStoredProducts();
+            const [movedItem] = products.splice(draggedItemIndex, 1);
+            products.splice(targetIndex, 0, movedItem);
+
+            saveStoredProducts(products);
+            renderAdminDisplay();
+            renderPublicCatalog();
+        }
+
+        function handleDragEnd(event) {
+            const items = document.querySelectorAll('.drag-item');
+            items.forEach(el => {
+                el.classList.remove('dragging');
+                el.classList.remove('drag-over');
+            });
+            draggedItemIndex = null;
+        }
+
+        // ================= ORDENACAO POR BOTOES =================
+        function sortProductsBy(criteria) {
+            const products = getStoredProducts();
+
+            if (criteria === 'name') {
+                products.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'pt-BR'));
+            } else if (criteria === 'price') {
+                products.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+            } else if (criteria === 'date') {
+                products.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+            }
+
+            saveStoredProducts(products);
+            renderAdminDisplay();
+            renderPublicCatalog();
+        }
+
+        // ================= UTILITARIO DE SEGURANCA =================
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+
+</html>

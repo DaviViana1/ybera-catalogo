@@ -1,0 +1,8 @@
+.env
+.env.local
+.env.*.local
+.git
+.gitignore
+README.md
+TO-DO simplificado.txt
+cat_logo_ybera_minimalista.html

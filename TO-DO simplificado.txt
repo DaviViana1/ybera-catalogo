@@ -1,0 +1,25 @@
+
+YBERA - HAIR FAUSTINO
+
+1. Criar catálogo em formato grade (tal como html).
+
+2. Login admin para definição de URL, Imagem e Título. Todos com prévia dado ao URL informado
+
+3. Averiguar integração direto no carrinho para todo os clientes (pulando etapa de encontrar o produto no menu). Um link para pagina do lojista.
+
+4. Processo de Raspagem para verificar produtos novos e atualizações em existentes com base no perfil do lojista.
+
+5. Raspagem para https://www.calendario-ybera.com.br/hoje (calendário de promoções)
+
+6. Produtos Selecionados é um submenu com agrupamento feito pelo YBERA
+
+7. Vitrine é um agrupamento só dos produtos com desconto (verificar elaboração e raspagem) 
+
+8. Vercel
+
+9. Metadados = Imagem, Título e subtítulo. 
+
+10. Minimalista, preto e branco.
+
+
+

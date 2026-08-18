@@ -1,0 +1,13 @@
+{
+  "name": "ybera-catalogo",
+  "version": "1.0.0",
+  "description": "Catálogo Minimalista e Painel Administrativo Ybera Paris",
+  "private": true,
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "keywords": ["ybera", "catalog", "paris", "spa"],
+  "author": "Ybera Paris",
+  "license": "UNLICENSED"
+}
